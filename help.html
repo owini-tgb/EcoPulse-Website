@@ -14,31 +14,46 @@
     <div class="help-page">
 
         <header class="site-header">
-            <nav class="main-nav help-nav">
+            <nav class="main-nav">
                 <div class="brand">
-                    <img
-                        src="https://api.builder.io/api/v1/image/assets/TEMP/3595f843db5e02a1723e4cfcc0335956f8113d7c?width=536"
-                        alt="EcoPulse logo"
-                        class="help-brand-logo"
-                    >
-                </div>
-
-                <div class="nav-avatar-pill">
-                    <svg width="33" height="33" viewBox="0 0 33 33" fill="none" aria-hidden="true">
-                        <circle cx="16.5" cy="16.5" r="16.5" fill="#D9D9D9"/>
+                    <svg class="brand-globe" xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+                        <circle cx="23" cy="23" r="19" fill="none" stroke="#0a7aad" stroke-width="2"/>
+                        <ellipse cx="23" cy="23" rx="10" ry="19" fill="none" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="4" y1="23" x2="42" y2="23" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="5" y1="16" x2="41" y2="16" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <line x1="5" y1="30" x2="41" y2="30" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <path d="M32 5 Q43 9 40 22 Q35 10 32 5Z" fill="#4caf50"/>
+                        <path d="M32 5 Q36 13 40 22" fill="none" stroke="#2e7d32" stroke-width="1"/>
                     </svg>
-                    <img
-                        src="https://api.builder.io/api/v1/image/assets/TEMP/1cde2ec3712f7d3d2fef9a171a793a2c7abd95ee?width=46"
-                        alt="User profile"
-                        class="avatar-icon"
-                    >
+                    <div class="brand-text">
+                        <span class="brand-name"><span class="eco-part">eco</span>pulse</span>
+                        <span class="brand-tagline">ACT TODAY, SUSTAIN TOMORROW</span>
+                    </div>
                 </div>
 
-                <ul class="nav-menu help-nav-menu">
-                    <li><a href="index.html" class="nav-link">Home</a></li>
-                    <li><a href="#" class="nav-link">Weather</a></li>
-                    <li><a href="#" class="nav-link">News</a></li>
-                    <li><a href="help.html" class="nav-link help-nav-active">Help</a></li>
+                <div class="theme-toggle-wrap">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-toggle-track" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="toggle-knob"></span>
+                    </label>
+                </div>
+
+                <ul class="nav-menu">
+                    <li><a href="home.html" class="nav-link">Home</a></li>
+                    <li><a href="weather.html" class="nav-link">Weather</a></li>
+                    <li><a href="news.html" class="nav-link">News</a></li>
+                    <li><a href="help.html" class="nav-link nav-active">Help</a></li>
                 </ul>
 
                 <a href="#" class="login-link">Log in</a>

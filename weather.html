@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse - Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-bg">
+
+        <header class="site-header">
+            <nav class="main-nav">
+                <div class="brand">
+                    <svg class="brand-globe" xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+                        <circle cx="23" cy="23" r="19" fill="none" stroke="#0a7aad" stroke-width="2"/>
+                        <ellipse cx="23" cy="23" rx="10" ry="19" fill="none" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="4" y1="23" x2="42" y2="23" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="5" y1="16" x2="41" y2="16" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <line x1="5" y1="30" x2="41" y2="30" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <path d="M32 5 Q43 9 40 22 Q35 10 32 5Z" fill="#4caf50"/>
+                        <path d="M32 5 Q36 13 40 22" fill="none" stroke="#2e7d32" stroke-width="1"/>
+                    </svg>
+                    <div class="brand-text">
+                        <span class="brand-name"><span class="eco-part">eco</span>pulse</span>
+                        <span class="brand-tagline">ACT TODAY, SUSTAIN TOMORROW</span>
+                    </div>
+                </div>
+
+                <div class="theme-toggle-wrap">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-toggle-track" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="toggle-knob"></span>
+                    </label>
+                </div>
+
+                <ul class="nav-menu">
+                    <li><a href="home.html" class="nav-link">Home</a></li>
+                    <li><a href="weather.html" class="nav-link nav-active">Weather</a></li>
+                    <li><a href="news.html" class="nav-link">News</a></li>
+                    <li><a href="help.html" class="nav-link">Help</a></li>
+                </ul>
+
+                <a href="#" class="login-link">Log in</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="district-bar">
+                <div class="district-selector-wrap">
+                    <select class="district-select" id="districtSelect">
+                        <option value="">District Name</option>
+                        <option value="colombo">Colombo</option>
+                        <option value="gampaha">Gampaha</option>
+                        <option value="kalutara">Kalutara</option>
+                        <option value="kandy">Kandy</option>
+                        <option value="matale">Matale</option>
+                        <option value="nuwara-eliya">Nuwara Eliya</option>
+                        <option value="galle">Galle</option>
+                        <option value="matara">Matara</option>
+                        <option value="hambantota">Hambantota</option>
+                        <option value="jaffna">Jaffna</option>
+                        <option value="kilinochchi">Kilinochchi</option>
+                        <option value="mannar">Mannar</option>
+                        <option value="vavuniya">Vavuniya</option>
+                        <option value="trincomalee">Trincomalee</option>
+                        <option value="batticaloa">Batticaloa</option>
+                        <option value="ampara">Ampara</option>
+                        <option value="puttalam">Puttalam</option>
+                        <option value="kurunegala">Kurunegala</option>
+                        <option value="anuradhapura">Anuradhapura</option>
+                        <option value="polonnaruwa">Polonnaruwa</option>
+                        <option value="badulla">Badulla</option>
+                        <option value="moneragala">Moneragala</option>
+                        <option value="ratnapura">Ratnapura</option>
+                        <option value="kegalle">Kegalle</option>
+                        <option value="mullaitivu">Mullaitivu</option>
+                    </select>
+                    <svg class="select-chevron-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+            </div>
+
+            <section class="city-hero">
+                <img
+                    src="colombo.png"
+                    alt="Colombo, Sri Lanka city skyline at sunset"
+                    class="hero-city-image"
+                >
+                <div class="hero-overlay">
+                    <div class="current-weather-info">
+                        <svg class="hero-sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="current-temp">15<sup>°</sup></span>
+                        <p class="current-city">Colombo, Sri Lanka</p>
+                    </div>
+                    <div class="sunset-info">
+                        <span class="sunset-time">8.50 pm</span>
+                        <span class="sunset-label">Sunset time, Sunday</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="weather-details">
+                <div class="metric-grid">
+
+                    <!-- Humidity -->
+                    <div class="metric-card humidity-card">
+                        <span class="metric-label">HUMIDITY</span>
+                        <div class="metric-visual">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80">
+                                <!-- Main cloud -->
+                                <circle cx="30" cy="42" r="14" fill="rgba(255,255,255,0.65)"/>
+                                <circle cx="62" cy="40" r="17" fill="rgba(255,255,255,0.65)"/>
+                                <ellipse cx="46" cy="36" rx="22" ry="16" fill="rgba(255,255,255,0.65)"/>
+                                <rect x="30" y="42" width="49" height="14" fill="rgba(255,255,255,0.65)"/>
+                                <!-- Rain drops -->
+                                <ellipse cx="32" cy="67" rx="4" ry="7" fill="rgba(80,140,220,0.8)"/>
+                                <ellipse cx="47" cy="70" rx="4" ry="7" fill="rgba(80,140,220,0.8)"/>
+                                <ellipse cx="62" cy="67" rx="4" ry="7" fill="rgba(80,140,220,0.8)"/>
+                            </svg>
+                        </div>
+                        <span class="metric-value">78% High</span>
+                    </div>
+
+                    <!-- UV Index -->
+                    <div class="metric-card uv-card">
+                        <span class="metric-label">UV INDEX</span>
+                        <div class="metric-visual">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 80">
+                                <!-- Gauge track -->
+                                <path d="M15 68 A40 40 0 0 1 95 68" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="9" stroke-linecap="round"/>
+                                <!-- Green -->
+                                <path d="M15 68 A40 40 0 0 1 32 35" fill="none" stroke="#4caf50" stroke-width="9" stroke-linecap="round"/>
+                                <!-- Yellow -->
+                                <path d="M32 35 A40 40 0 0 1 55 28" fill="none" stroke="#ffeb3b" stroke-width="9" stroke-linecap="round"/>
+                                <!-- Orange -->
+                                <path d="M55 28 A40 40 0 0 1 78 35" fill="none" stroke="#ff9800" stroke-width="9" stroke-linecap="round"/>
+                                <!-- Red/Purple -->
+                                <path d="M78 35 A40 40 0 0 1 95 68" fill="none" stroke="#d32f2f" stroke-width="9" stroke-linecap="round"/>
+                                <!-- Needle pointing ~7 (upper orange zone) -->
+                                <line x1="55" y1="68" x2="80" y2="38" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="55" cy="68" r="5" fill="white"/>
+                                <!-- Sun center -->
+                                <circle cx="55" cy="50" r="8" fill="rgba(255,200,50,0.85)"/>
+                                <line x1="55" y1="36" x2="55" y2="40" stroke="#ffcc00" stroke-width="2"/>
+                                <line x1="67" y1="50" x2="63" y2="50" stroke="#ffcc00" stroke-width="2"/>
+                                <line x1="43" y1="50" x2="47" y2="50" stroke="#ffcc00" stroke-width="2"/>
+                                <!-- Low label -->
+                                <text x="8" y="78" font-size="7.5" fill="rgba(255,255,255,0.8)" font-family="Poppins,sans-serif">Low</text>
+                            </svg>
+                        </div>
+                        <span class="metric-value uv-reading">
+                            7
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+                                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                            </svg>
+                            High
+                        </span>
+                    </div>
+
+                    <!-- Cloud Cover -->
+                    <div class="metric-card cloudcover-card">
+                        <span class="metric-label">CLOUD COVER</span>
+                        <div class="metric-visual">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 75">
+                                <!-- Back cloud -->
+                                <circle cx="62" cy="42" r="15" fill="rgba(255,255,255,0.45)"/>
+                                <circle cx="78" cy="46" r="12" fill="rgba(255,255,255,0.45)"/>
+                                <ellipse cx="70" cy="38" rx="18" ry="13" fill="rgba(255,255,255,0.45)"/>
+                                <rect x="62" y="45" width="28" height="12" fill="rgba(255,255,255,0.45)"/>
+                                <!-- Front cloud -->
+                                <circle cx="30" cy="52" r="16" fill="rgba(255,255,255,0.78)"/>
+                                <circle cx="54" cy="50" r="18" fill="rgba(255,255,255,0.78)"/>
+                                <ellipse cx="42" cy="44" rx="22" ry="16" fill="rgba(255,255,255,0.78)"/>
+                                <rect x="30" y="50" width="42" height="14" fill="rgba(255,255,255,0.78)"/>
+                            </svg>
+                        </div>
+                        <span class="metric-value">85% High</span>
+                    </div>
+
+                    <!-- Wind -->
+                    <div class="metric-card wind-card">
+                        <span class="metric-label">WIND</span>
+                        <div class="metric-visual">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80">
+                                <!-- Compass ring -->
+                                <circle cx="50" cy="42" r="30" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+                                <!-- Axis lines -->
+                                <line x1="50" y1="12" x2="50" y2="72" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                                <line x1="20" y1="42" x2="80" y2="42" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                                <!-- Diagonal lines -->
+                                <line x1="29" y1="21" x2="71" y2="63" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                                <line x1="71" y1="21" x2="29" y2="63" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                                <!-- N point (highlight) -->
+                                <polygon points="50,13 46,26 50,23 54,26" fill="white"/>
+                                <!-- S point -->
+                                <polygon points="50,71 46,58 50,61 54,58" fill="rgba(255,255,255,0.45)"/>
+                                <!-- E point -->
+                                <polygon points="79,42 66,38 69,42 66,46" fill="rgba(255,255,255,0.45)"/>
+                                <!-- W point (highlight - wind from NW) -->
+                                <polygon points="21,42 34,38 31,42 34,46" fill="white"/>
+                                <!-- Center -->
+                                <circle cx="50" cy="42" r="5" fill="rgba(255,255,255,0.7)" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
+                                <!-- NW direction arrow -->
+                                <line x1="50" y1="42" x2="30" y2="22" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="30" cy="22" r="3.5" fill="white"/>
+                                <!-- Cardinal labels -->
+                                <text x="47.5" y="10" font-size="7.5" fill="white" font-weight="700" font-family="Poppins,sans-serif">N</text>
+                                <text x="47.5" y="79" font-size="7.5" fill="rgba(255,255,255,0.55)" font-family="Poppins,sans-serif">S</text>
+                                <text x="82" y="45" font-size="7.5" fill="rgba(255,255,255,0.55)" font-family="Poppins,sans-serif">E</text>
+                                <text x="11" y="45" font-size="7.5" fill="rgba(255,255,255,0.55)" font-family="Poppins,sans-serif">W</text>
+                            </svg>
+                        </div>
+                        <span class="metric-value wind-reading">24 <small>km/h</small> NW Strong</span>
+                    </div>
+
+                </div>
+
+                <!-- Weekly Forecast -->
+                <div class="forecast-panel">
+                    <div class="forecast-row">
+
+                        <div class="forecast-day">
+                            <span class="forecast-day-name">Mon</span>
+                            <svg class="forecast-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(40,55,100,0.8)" stroke-width="2" stroke-linecap="round">
+                                <circle cx="12" cy="12" r="5"/>
+                                <line x1="12" y1="2" x2="12" y2="4.5"/>
+                                <line x1="12" y1="19.5" x2="12" y2="22"/>
+                                <line x1="4.22" y1="4.22" x2="5.94" y2="5.94"/>
+                                <line x1="18.06" y1="18.06" x2="19.78" y2="19.78"/>
+                                <line x1="2" y1="12" x2="4.5" y2="12"/>
+                                <line x1="19.5" y1="12" x2="22" y2="12"/>
+                                <line x1="4.22" y1="19.78" x2="5.94" y2="18.06"/>
+                                <line x1="18.06" y1="5.94" x2="19.78" y2="4.22"/>
+                            </svg>
+                            <span class="forecast-temp">13<sup>°c</sup></span>
+                        </div>
+
+                        <div class="forecast-day">
+                            <span class="forecast-day-name">Tue</span>
+                            <svg class="forecast-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(40,55,100,0.8)" stroke-width="2" stroke-linecap="round">
+                                <path d="M5 9h14M3 13h10M7 17h10"/>
+                            </svg>
+                            <span class="forecast-temp">12<sup>°c</sup></span>
+                        </div>
+
+                        <div class="forecast-day">
+                            <span class="forecast-day-name">Wed</span>
+                            <svg class="forecast-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(40,55,100,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+                            </svg>
+                            <span class="forecast-temp">12<sup>°c</sup></span>
+                        </div>
+
+                        <div class="forecast-day">
+                            <span class="forecast-day-name">Thu</span>
+                            <svg class="forecast-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(40,55,100,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/>
+                                <line x1="8" y1="19" x2="8" y2="21"/><line x1="8" y1="13" x2="8" y2="15"/>
+                                <line x1="16" y1="19" x2="16" y2="21"/><line x1="16" y1="13" x2="16" y2="15"/>
+                                <line x1="12" y1="21" x2="12" y2="23"/><line x1="12" y1="15" x2="12" y2="17"/>
+                            </svg>
+                            <span class="forecast-temp">09<sup>°c</sup></span>
+                        </div>
+
+                        <div class="forecast-day">
+                            <span class="forecast-day-name">Fri</span>
+                            <svg class="forecast-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(40,55,100,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 16.9A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>
+                                <polyline points="13 11 9 17 15 17 11 23"/>
+                            </svg>
+                            <span class="forecast-temp">07<sup>°c</sup></span>
+                        </div>
+
+                        <div class="forecast-day">
+                            <span class="forecast-day-name">Sat</span>
+                            <svg class="forecast-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(40,55,100,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+                            </svg>
+                            <span class="forecast-temp">10<sup>°c</sup></span>
+                        </div>
+
+                        <div class="forecast-day">
+                            <span class="forecast-day-name">Sun</span>
+                            <svg class="forecast-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(40,55,100,0.8)" stroke-width="2" stroke-linecap="round">
+                                <circle cx="12" cy="12" r="5"/>
+                                <line x1="12" y1="2" x2="12" y2="4.5"/>
+                                <line x1="12" y1="19.5" x2="12" y2="22"/>
+                                <line x1="4.22" y1="4.22" x2="5.94" y2="5.94"/>
+                                <line x1="18.06" y1="18.06" x2="19.78" y2="19.78"/>
+                                <line x1="2" y1="12" x2="4.5" y2="12"/>
+                                <line x1="19.5" y1="12" x2="22" y2="12"/>
+                                <line x1="4.22" y1="19.78" x2="5.94" y2="18.06"/>
+                                <line x1="18.06" y1="5.94" x2="19.78" y2="4.22"/>
+                            </svg>
+                            <span class="forecast-temp">11<sup>°c</sup></span>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
