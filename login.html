@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=NTR&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-page">
+
+        <img
+            src="https://api.builder.io/api/v1/image/assets/TEMP/90900a37736676bee20d6c5a3d3a35ec77f20078?width=3654"
+            alt="Background"
+            class="login-bg-image"
+        >
+
+
+
+        <main class="login-main">
+            <div class="login-card">
+                <h1 class="login-title">Login</h1>
+
+                <form class="login-form" novalidate>
+
+                    <div class="form-field">
+                        <label for="email" class="field-label">Email</label>
+                        <div class="field-row">
+                            <input
+                                type="email"
+                                id="email"
+                                class="field-input"
+                                autocomplete="email"
+                            >
+                            <svg class="field-icon" width="32" height="38" viewBox="0 0 32 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M29.3334 9.50016C29.3334 7.7585 28.1334 6.3335 26.6667 6.3335H5.33341C3.86675 6.3335 2.66675 7.7585 2.66675 9.50016M29.3334 9.50016V28.5002C29.3334 30.2418 28.1334 31.6668 26.6667 31.6668H5.33341C3.86675 31.6668 2.66675 30.2418 2.66675 28.5002V9.50016M29.3334 9.50016L16.0001 20.5835L2.66675 9.50016" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="field-underline"></div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password" class="field-label">Password</label>
+                        <div class="field-row">
+                            <input
+                                type="password"
+                                id="password"
+                                class="field-input"
+                                autocomplete="current-password"
+                            >
+                            <svg class="field-icon" width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M7.58333 11.9165V7.58317C7.58333 6.14658 8.15402 4.76883 9.16984 3.75301C10.1857 2.73719 11.5634 2.1665 13 2.1665C14.4366 2.1665 15.8143 2.73719 16.8302 3.75301C17.846 4.76883 18.4167 6.14658 18.4167 7.58317V11.9165M5.41667 11.9165H20.5833C21.7799 11.9165 22.75 12.8866 22.75 14.0832V21.6665C22.75 22.8631 21.7799 23.8332 20.5833 23.8332H5.41667C4.22005 23.8332 3.25 22.8631 3.25 21.6665V14.0832C3.25 12.8866 4.22005 11.9165 5.41667 11.9165Z" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="field-underline"></div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-label">
+                            <span class="custom-checkbox"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forget-link">Forget Password</a>
+                    </div>
+
+                    <button type="button" class="login-btn" onclick="window.location.href='home.html'">Login</button>
+
+                    <p class="register-prompt">
+                        Don't have an account?
+                        <a href="#" class="register-link">Register</a>
+                    </p>
+                </form>
+            </div>
+        </main>
+
+    </div>
+</body>
+</html>
