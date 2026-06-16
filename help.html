@@ -10,6 +10,56 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="help.css">
 </head>
+
+<script>
+const sendBtn = document.getElementById("send-btn");
+const userInput = document.getElementById("user-input");
+const chatMessages = document.getElementById("chat-messages");
+
+sendBtn.addEventListener("click", sendMessage);
+
+async function sendMessage() {
+
+    const message = userInput.value.trim();
+
+    if (!message) return;
+
+    chatMessages.innerHTML += `
+        <div class="user-message">${message}</div>
+    `;
+
+    userInput.value = "";
+
+    try {
+
+        const response = await fetch("http://localhost:3000/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        chatMessages.innerHTML += `
+            <div class="bot-message">${data.reply}</div>
+        `;
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    } catch (error) {
+
+        chatMessages.innerHTML += `
+            <div class="bot-message">
+                Sorry, I couldn't connect to the AI service.
+            </div>
+        `;
+    }
+}
+</script>
 <body>
     <div class="help-page">
 
@@ -64,15 +114,23 @@
             <div class="help-content-area">
                 <h1 class="climate-headline">Tell me your problems about Climate</h1>
 
+                <div class="chat-container">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="bot-message">
+                            Hello! I'm EcoPulse AI. Ask me anything about climate change, weather, sustainability, or environmental issues.
+                        </div>
+                    </div>
+                </div>
+
                 <div class="chat-input-wrapper">
                     <div class="chat-input-box">
                         <input
                             type="text"
+                            id="user_input"
                             placeholder="Write here..."
                             class="chat-text-input"
-                            aria-label="Enter your climate question"
                         >
-                        <button class="send-btn" aria-label="Send message">
+                        <button class="send-btn" id="send-btn" aria-label="Send message">
                             <svg class="send-glow" width="53" height="53" viewBox="0 0 53 53" fill="none" aria-hidden="true">
                                 <g filter="url(#glow-filter)">
                                     <circle cx="26.4106" cy="26.4106" r="26.4106" fill="#08D6F5"/>
@@ -105,5 +163,16 @@
         </main>
 
     </div>
+    <script>
+        console.log("Script loaded");
+
+        const sendbtn = document.getElementById("send-btn");
+
+        console.log(sendbtn);
+
+        sendbtn.addEventListener("click", () => {
+            alert("Button clicked!");
+        });
+    </script>
 </body>
 </html>
