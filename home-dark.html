@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="page-bg">
+
+        <header class="site-header">
+            <nav class="main-nav">
+                <div class="brand">
+                    <svg class="brand-globe" xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+                        <circle cx="23" cy="23" r="19" fill="none" stroke="#0a7aad" stroke-width="2"/>
+                        <ellipse cx="23" cy="23" rx="10" ry="19" fill="none" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="4" y1="23" x2="42" y2="23" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="5" y1="16" x2="41" y2="16" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <line x1="5" y1="30" x2="41" y2="30" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <path d="M32 5 Q43 9 40 22 Q35 10 32 5Z" fill="#4caf50"/>
+                        <path d="M32 5 Q36 13 40 22" fill="none" stroke="#2e7d32" stroke-width="1"/>
+                    </svg>
+                    <div class="brand-text">
+                        <span class="brand-name"><span class="eco-part">eco</span>pulse</span>
+                        <span class="brand-tagline">ACT TODAY, SUSTAIN TOMORROW</span>
+                    </div>
+                </div>
+
+                <div class="theme-toggle-wrap">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-toggle-track" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="toggle-knob"></span>
+                    </label>
+                </div>
+
+                <ul class="nav-menu">
+                    <li><a href="home.html" class="nav-link nav-active">Home</a></li>
+                    <li><a href="weather.html" class="nav-link">Weather</a></li>
+                    <li><a href="news.html" class="nav-link">News</a></li>
+                    <li><a href="help.html" class="nav-link">Help</a></li>
+                </ul>
+
+                <a href="#" class="login-link">Log out</a>
+            </nav>
+        </header>
+
+        <main class="home-main">
+            <section class="brand-hero">
+                <h1 class="hero-title">WELCOME</h1>
+            </section>
+
+            <section class="features-grid">
+                
+                <article class="feature-card weather-card">
+                    <div class="card-icon-wrapper weather-icon-bg">
+                        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5" fill="#FFB84D"/>
+                            <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/>
+                            <path d="M17 12a5 5 0 01-9.2-1"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Check Today's Weather</h2>
+                    <p class="card-desc">Get real time weather in your district</p>
+                    <a href="weather.html" class="card-link">Visit Weather</a>
+                </article>
+
+                <article class="feature-card climate-card">
+                    <div class="card-icon-wrapper climate-icon-bg">
+                        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M8 12c0 2.21 1.79 4 4 4s4-1.79 4-4M8 8c0 2.21 1.79 4 4 4s4-1.79 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="12" cy="8" r="1" fill="currentColor"/>
+                            <path d="M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 6l2.5-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="9" cy="9" r="2" fill="currentColor" opacity="0.5"/>
+                            <circle cx="15" cy="15" r="2" fill="currentColor" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Check Climate News</h2>
+                    <p class="card-desc">Get day-to-day news about climate</p>
+                    <a href="news.html" class="card-link">Visit News</a>
+                </article>
+
+                <article class="feature-card tips-card">
+                    <div class="card-icon-wrapper tips-icon-bg">
+                        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <ellipse cx="12" cy="16" rx="4" ry="3"/>
+                            <path d="M12 3c1.66 0 3 1.34 3 3v2.5c0 .83-.67 1.5-1.5 1.5S12 9.33 12 8.5V6c0-1.66-1.34-3-3-3s-3 1.34-3 3v2.5c0 .83.67 1.5 1.5 1.5S9 9.33 9 8.5V6" opacity="0.6"/>
+                            <path d="M12 3c2 0 3.5 1.5 3.5 3.5v3c0 .5-.4.9-.9.9S14 10.5 14 10v-3.5c0-1.5-1-2.5-2-2.5" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Eco Tips</h2>
+                    <p class="card-desc">Get help on weather and climate</p>
+                    <a href="help.html" class="card-link">Visit Tips</a>
+                </article>
+
+                <article class="feature-card report-card">
+                    <div class="card-icon-wrapper report-icon-bg">
+                        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="8" r="3"/>
+                            <path d="M12 13c-3.31 0-5 1.79-5 4v3h10v-3c0-2.21-1.69-4-5-4z" opacity="0.6"/>
+                            <path d="M19 3h-2V1h-2v2h-2v2h2v2h2V5h2V3z" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Report an Issue</h2>
+                    <p class="card-desc">Help to clean your district clean</p>
+                    <a href="#" class="card-link">Report Now</a>
+                </article>
+
+            </section>
+
+            <section class="cta-section">
+                <p class="cta-text">Check today's weather before you step outside.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
