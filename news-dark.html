@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse - News</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Quicksand:wght@500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="weather-dark.css">
+    <link rel="stylesheet" href="news-dark.css">
+</head>
+<body>
+    <div class="news-page">
+
+        <header class="site-header">
+            <nav class="main-nav">
+                <div class="brand">
+                    <svg class="brand-globe" xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+                        <circle cx="23" cy="23" r="19" fill="none" stroke="#0a7aad" stroke-width="2"/>
+                        <ellipse cx="23" cy="23" rx="10" ry="19" fill="none" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="4" y1="23" x2="42" y2="23" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="5" y1="16" x2="41" y2="16" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <line x1="5" y1="30" x2="41" y2="30" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <path d="M32 5 Q43 9 40 22 Q35 10 32 5Z" fill="#4caf50"/>
+                        <path d="M32 5 Q36 13 40 22" fill="none" stroke="#2e7d32" stroke-width="1"/>
+                    </svg>
+                    <div class="brand-text">
+                        <span class="brand-name"><span class="eco-part">eco</span>pulse</span>
+                        <span class="brand-tagline">ACT TODAY, SUSTAIN TOMORROW</span>
+                    </div>
+                </div>
+
+                <div class="theme-toggle-wrap">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-toggle-track" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="toggle-knob"></span>
+                    </label>
+                </div>
+
+                <script>
+                    document.getElementById("theme-toggle").addEventListener("change", function () {
+                        if (this.checked) {
+                        window.location.href = "news.html";
+                        }
+                    });
+                </script>   
+
+                <ul class="nav-menu">
+                    <li><a href="home.html" class="nav-link">Home</a></li>
+                    <li><a href="weather.html" class="nav-link">Weather</a></li>
+                    <li><a href="news.html" class="nav-link nav-active">News</a></li>
+                    <li><a href="help.html" class="nav-link">Help</a></li>
+                </ul>
+
+                <a href="#" class="login-link">Log out</a>
+            </nav>
+        </header>
+
+        <main class="news-main">
+            <div class="news-hero">
+                <h1 class="news-page-title">News About Climate</h1>
+                <p class="news-subtitle">Stay Informed. Stay Ahead</p>
+            </div>
+
+            <div class="news-grid">
+
+                <article class="news-card">
+                    <div class="news-card-body">
+                        <p class="news-headline">Massive Alaska mega-tsunami was second largest ever recorded</p>
+                    </div>
+                    <img
+                        src="https://api.builder.io/api/v1/image/assets/TEMP/b04a57d73034531838fb799a3fad42637cdaf3c5?width=336"
+                        alt="Alaska mega-tsunami"
+                        class="news-thumb"
+                    >
+                </article>
+
+                <article class="news-card">
+                    <div class="news-card-body">
+                        <p class="news-headline">Trees put under pressure over climate change</p>
+                    </div>
+                    <img
+                        src="https://api.builder.io/api/v1/image/assets/TEMP/0d5ef860633a5549360bc05fb50867d6b4af1faa?width=336"
+                        alt="Trees under climate pressure"
+                        class="news-thumb"
+                    >
+                </article>
+
+                <article class="news-card">
+                    <div class="news-card-body">
+                        <p class="news-headline">Why is NI facing a growing threat from wildfires?</p>
+                    </div>
+                    <img
+                        src="https://api.builder.io/api/v1/image/assets/TEMP/6c358b4c8c2dc202326c5dae2165084d268b5899?width=336"
+                        alt="Wildfires growing threat"
+                        class="news-thumb"
+                    >
+                </article>
+
+                <article class="news-card">
+                    <div class="news-card-body">
+                        <p class="news-headline">Global temperatures continue to rise</p>
+                    </div>
+                    <img
+                        src="https://api.builder.io/api/v1/image/assets/TEMP/0475d025b56bc930ba09fa7f8b0523727aa40fe1?width=452"
+                        alt="Global temperature rise"
+                        class="news-thumb news-thumb--wide"
+                    >
+                </article>
+
+            </div>
+        </main>
+
+    </div>
+</body>
+</html>

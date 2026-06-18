@@ -11,55 +11,7 @@
     <link rel="stylesheet" href="help.css">
 </head>
 
-<script>
-const sendBtn = document.getElementById("send-btn");
-const userInput = document.getElementById("user-input");
-const chatMessages = document.getElementById("chat-messages");
 
-sendBtn.addEventListener("click", sendMessage);
-
-async function sendMessage() {
-
-    const message = userInput.value.trim();
-
-    if (!message) return;
-
-    chatMessages.innerHTML += `
-        <div class="user-message">${message}</div>
-    `;
-
-    userInput.value = "";
-
-    try {
-
-        const response = await fetch("http://localhost:3000/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                message: message
-            })
-        });
-
-        const data = await response.json();
-
-        chatMessages.innerHTML += `
-            <div class="bot-message">${data.reply}</div>
-        `;
-
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    } catch (error) {
-
-        chatMessages.innerHTML += `
-            <div class="bot-message">
-                Sorry, I couldn't connect to the AI service.
-            </div>
-        `;
-    }
-}
-</script>
 <body>
     <div class="help-page">
 
@@ -112,7 +64,12 @@ async function sendMessage() {
 
         <main class="help-main">
             <div class="help-content-area">
-                <h1 class="climate-headline">Tell me your problems about Climate</h1>
+                
+                <div id="chat-messages" class="chat-messages">
+                    <div class="bot-message">
+                        Hello! I'm EcoPulse AI. Ask me anything about climate change.
+                    </div>
+                </div>
 
 
                 <div class="chat-input-wrapper">
@@ -167,5 +124,56 @@ async function sendMessage() {
             alert("Button clicked!");
         });
     </script>
+
+    <script>
+        const sendBtn = document.getElementById("send-btn");
+        const userInput = document.getElementById("user_input");
+        const chatMessages = document.getElementById("chat-messages");
+
+        sendBtn.addEventListener("click", sendMessage);
+
+        async function sendMessage() {
+
+            const message = userInput.value.trim();
+
+            if (!message) return;
+
+            chatMessages.innerHTML += `
+                <div class="user-message">${message}</div>
+            `;
+
+            userInput.value = "";
+
+            try {
+
+                const response = await fetch("http://localhost:3000/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        message: message
+                    })
+                });
+
+                const data = await response.json();
+
+                chatMessages.innerHTML += `
+                    <div class="bot-message">${data.reply}</div>
+                `;
+
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            } catch (error) {
+
+                chatMessages.innerHTML += `
+                    <div class="bot-message">
+                        Sorry, I couldn't connect to the AI service.
+                    </div>
+                `;
+            }
+        }
+    </script>
+
 </body>
 </html>
