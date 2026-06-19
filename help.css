@@ -287,3 +287,43 @@
         display: none;
     }
 }
+
+.chat-messages {
+    overflow-y: auto;
+    max-height: 500px; /* or whatever fits */
+}
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    overflow-y: auto;
+    max-height: 500px;
+}
+
+/* COMMON BUBBLE STYLE */
+.message {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+/* USER BUBBLE (RIGHT SIDE) */
+.user-message {
+    align-self: flex-end;
+    background: #08d6f5;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+/* BOT BUBBLE (LEFT SIDE) */
+.bot-message {
+    align-self: flex-start;
+    background: #f1f1f1;
+    color: #222;
+    border-bottom-left-radius: 5px;
+}

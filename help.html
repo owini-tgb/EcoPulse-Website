@@ -113,17 +113,7 @@
         </main>
 
     </div>
-    <script>
-        console.log("Script loaded");
-
-        const sendbtn = document.getElementById("send-btn");
-
-        console.log(sendbtn);
-
-        sendbtn.addEventListener("click", () => {
-            alert("Button clicked!");
-        });
-    </script>
+    
 
     <script>
         const sendBtn = document.getElementById("send-btn");
@@ -132,45 +122,73 @@
 
         sendBtn.addEventListener("click", sendMessage);
 
+        // optional: press Enter to send
+        userInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                sendMessage();
+            }
+        });
+
         async function sendMessage() {
-
             const message = userInput.value.trim();
-
             if (!message) return;
 
-            chatMessages.innerHTML += `
-                <div class="user-message">${message}</div>
-            `;
+            // -----------------------
+            // USER MESSAGE BUBBLE
+            // -----------------------
+            const userDiv = document.createElement("div");
+            userDiv.className = "message user-message";
+            userDiv.textContent = message;
+            chatMessages.appendChild(userDiv);
 
             userInput.value = "";
 
-            try {
+            // Auto scroll
+            chatMessages.scrollTop = chatMessages.scrollHeight;
 
+            // -----------------------
+            // BOT LOADING BUBBLE (optional but nice)
+            // -----------------------
+            const loadingDiv = document.createElement("div");
+            loadingDiv.className = "message bot-message";
+            loadingDiv.textContent = "Typing...";
+            chatMessages.appendChild(loadingDiv);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
                 const response = await fetch("http://localhost:3000/chat", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({
-                        message: message
-                    })
+                    body: JSON.stringify({ message })
                 });
 
                 const data = await response.json();
 
-                chatMessages.innerHTML += `
-                    <div class="bot-message">${data.reply}</div>
-                `;
+                // remove loading message
+                loadingDiv.remove();
+
+                // -----------------------
+                // BOT MESSAGE BUBBLE
+                // -----------------------
+                const botDiv = document.createElement("div");
+                botDiv.className = "message bot-message";
+                botDiv.textContent = data.reply;
+                chatMessages.appendChild(botDiv);
 
                 chatMessages.scrollTop = chatMessages.scrollHeight;
 
             } catch (error) {
+                loadingDiv.remove();
 
-                chatMessages.innerHTML += `
-                    <div class="bot-message">
-                        Sorry, I couldn't connect to the AI service.
-                    </div>
-                `;
+                const errorDiv = document.createElement("div");
+                errorDiv.className = "message bot-message";
+                errorDiv.textContent = "Sorry, I couldn't connect to EcoPulse AI.";
+                chatMessages.appendChild(errorDiv);
+
+                chatMessages.scrollTop = chatMessages.scrollHeight;
             }
         }
     </script>

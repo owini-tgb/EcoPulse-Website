@@ -3,54 +3,59 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
-const OpenAI = require("openai");
 const mysql = require("mysql2");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const JWT_SECRET = "ecopulse_secret_key_123"; 
-
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(__dirname));
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY
-});
 
-app.post("/chat", verifyToken, async (req, res) => {
-
-    const { message } = req.body;
+app.post("/chat", async (req, res) => {
+    console.log("🔥 CHAT ROUTE HIT");
 
     try {
+        const message = req.body.message;
 
-        const completion = await openai.chat.completions.create({
-            model: "gpt-4o-mini",
-            messages: [
-                {
-                    role: "system",
-                    content: "You are EcoPulse AI. Answer climate, sustainability, weather and environmental questions."
+        const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
                 },
-                {
-                    role: "user",
-                    content: message
-                }
-            ]
-        });
+                body: JSON.stringify({
+                    contents: [
+                        {
+                            parts: [{ text: message }]
+                        }
+                    ]
+                })
+            }
+        );
 
-        res.json({
-            reply: completion.choices[0].message.content
-        });
+        const data = await response.json();
+
+        console.log("🔥 GEMINI RESPONSE:");
+        console.log(JSON.stringify(data, null, 2));
+
+        let reply = "No response from AI";
+
+        if (data.candidates?.length > 0) {
+            reply = data.candidates[0].content.parts[0].text;
+        } else if (data.error) {
+            reply = data.error.message;
+        }
+
+        res.json({ reply });
 
     } catch (error) {
-
-        res.status(500).json({
-            reply: "Something went wrong."
-        });
+        console.log(error);
+        res.json({ reply: "Server error" });
     }
 });
-
 app.post("/register", async (req, res) => {
 
     const { fullname, email, password } = req.body;
