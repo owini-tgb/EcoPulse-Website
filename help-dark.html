@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse - Help</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Quicksand:wght@600&family=Roboto:wght@500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="weather-dark.css">
+    <link rel="stylesheet" href="help-dark.css">
+</head>
+
+
+<body>
+    <div class="help-page">
+
+        <header class="site-header">
+            <nav class="main-nav">
+                <div class="brand">
+                    <svg class="brand-globe" xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+                        <circle cx="23" cy="23" r="19" fill="none" stroke="#0a7aad" stroke-width="2"/>
+                        <ellipse cx="23" cy="23" rx="10" ry="19" fill="none" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="4" y1="23" x2="42" y2="23" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="5" y1="16" x2="41" y2="16" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <line x1="5" y1="30" x2="41" y2="30" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <path d="M32 5 Q43 9 40 22 Q35 10 32 5Z" fill="#4caf50"/>
+                        <path d="M32 5 Q36 13 40 22" fill="none" stroke="#2e7d32" stroke-width="1"/>
+                    </svg>
+                    <div class="brand-text">
+                        <span class="brand-name"><span class="eco-part">eco</span>pulse</span>
+                        <span class="brand-tagline">ACT TODAY, SUSTAIN TOMORROW</span>
+                    </div>
+                </div>
+
+                <div class="theme-toggle-wrap">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-toggle-track" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="toggle-knob"></span>
+                    </label>
+                </div>
+
+                <script>
+                    document.getElementById("theme-toggle").addEventListener("change", function () {
+                        if (this.checked) {
+                        window.location.href = "help.html";
+                        }
+                    });
+                </script> 
+
+                <ul class="nav-menu">
+                    <li><a href="home-dark.html" class="nav-link">Home</a></li>
+                    <li><a href="weather-dark.html" class="nav-link">Weather</a></li>
+                    <li><a href="news-dark.html" class="nav-link">News</a></li>
+                    <li><a href="help-dark.html" class="nav-link nav-active">Help</a></li>
+                </ul>
+
+                <a href="#" id="logout">Logout</a>
+
+                <script>
+                    document.getElementById("logout").addEventListener("click", () => {
+                        localStorage.removeItem("user");
+                        window.location.href = "login.html";
+                });
+                </script>
+            </nav>
+        </header>
+
+        <main class="help-main">
+            <div class="help-content-area">
+                
+                <div id="chat-messages" class="chat-messages">
+                    <div class="bot-message">
+                        Hello! I'm EcoBot. Ask me anything about climate change.
+                    </div>
+                </div>
+
+
+                <div class="chat-input-wrapper">
+                    <div class="chat-input-box">
+                        <input
+                            type="text"
+                            id="user_input"
+                            placeholder="Write here..."
+                            class="chat-text-input"
+                        >
+                        <button class="send-btn" id="send-btn" aria-label="Send message">
+                            <svg class="send-glow" width="53" height="53" viewBox="0 0 53 53" fill="none" aria-hidden="true">
+                                <g filter="url(#glow-filter)">
+                                    <circle cx="26.4106" cy="26.4106" r="26.4106" fill="#08D6F5"/>
+                                </g>
+                                <defs>
+                                    <filter id="glow-filter" x="-54" y="-54" width="160.821" height="160.821" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                                        <feGaussianBlur stdDeviation="27" result="effect1_foregroundBlur"/>
+                                    </filter>
+                                </defs>
+                            </svg>
+                            <img
+                                src="https://api.builder.io/api/v1/image/assets/TEMP/f547bdf7917269e4754a427895b776629de5a0f2?width=176"
+                                alt="Send"
+                                class="send-icon"
+                            >
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chatbot-visual">
+                <img
+                    src="https://api.builder.io/api/v1/image/assets/TEMP/ea3194534cfa454d5d84de1b4439cbec62dbc0e1?width=1394"
+                    alt="Climate chatbot assistant"
+                    class="chatbot-img"
+                >
+            </div>
+        </main>
+
+    </div>
+    
+
+    <script>
+        const sendBtn = document.getElementById("send-btn");
+        const userInput = document.getElementById("user_input");
+        const chatMessages = document.getElementById("chat-messages");
+
+        sendBtn.addEventListener("click", sendMessage);
+
+        // optional: press Enter to send
+        userInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                sendMessage();
+            }
+        });
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            // -----------------------
+            // USER MESSAGE BUBBLE
+            // -----------------------
+            const userDiv = document.createElement("div");
+            userDiv.className = "message user-message";
+            userDiv.textContent = message;
+            chatMessages.appendChild(userDiv);
+
+            userInput.value = "";
+
+            // Auto scroll
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // -----------------------
+            // BOT LOADING BUBBLE (optional but nice)
+            // -----------------------
+            const loadingDiv = document.createElement("div");
+            loadingDiv.className = "message bot-message";
+            loadingDiv.textContent = "Typing...";
+            chatMessages.appendChild(loadingDiv);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const response = await fetch("http://localhost:3000/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+
+                // remove loading message
+                loadingDiv.remove();
+
+                // -----------------------
+                // BOT MESSAGE BUBBLE
+                // -----------------------
+                const botDiv = document.createElement("div");
+                botDiv.className = "message bot-message";
+                botDiv.textContent = data.reply;
+                chatMessages.appendChild(botDiv);
+
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            } catch (error) {
+                loadingDiv.remove();
+
+                const errorDiv = document.createElement("div");
+                errorDiv.className = "message bot-message";
+                errorDiv.textContent = "Sorry, I couldn't connect to EcoPulse AI.";
+                chatMessages.appendChild(errorDiv);
+
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+    </script>
+
+</body>
+</html>

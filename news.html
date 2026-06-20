@@ -62,9 +62,17 @@
                     <li><a href="weather.html" class="nav-link">Weather</a></li>
                     <li><a href="news.html" class="nav-link nav-active">News</a></li>
                     <li><a href="help.html" class="nav-link">Help</a></li>
+                    <li><a href="help.html" class="nav-link">Report Issue</a></li>
                 </ul>
 
-                <a href="#" class="login-link">Log out</a>
+                <a href="#" id="logout">Logout</a>
+
+                <script>
+                    document.getElementById("logout").addEventListener("click", () => {
+                        localStorage.removeItem("user");
+                        window.location.href = "login.html";
+                });
+                </script>
             </nav>
         </header>
 
@@ -74,55 +82,87 @@
                 <p class="news-subtitle">Stay Informed. Stay Ahead</p>
             </div>
 
-            <div class="news-grid">
-
-                <article class="news-card">
-                    <div class="news-card-body">
-                        <p class="news-headline">Massive Alaska mega-tsunami was second largest ever recorded</p>
-                    </div>
-                    <img
-                        src="https://api.builder.io/api/v1/image/assets/TEMP/b04a57d73034531838fb799a3fad42637cdaf3c5?width=336"
-                        alt="Alaska mega-tsunami"
-                        class="news-thumb"
-                    >
-                </article>
-
-                <article class="news-card">
-                    <div class="news-card-body">
-                        <p class="news-headline">Trees put under pressure over climate change</p>
-                    </div>
-                    <img
-                        src="https://api.builder.io/api/v1/image/assets/TEMP/0d5ef860633a5549360bc05fb50867d6b4af1faa?width=336"
-                        alt="Trees under climate pressure"
-                        class="news-thumb"
-                    >
-                </article>
-
-                <article class="news-card">
-                    <div class="news-card-body">
-                        <p class="news-headline">Why is NI facing a growing threat from wildfires?</p>
-                    </div>
-                    <img
-                        src="https://api.builder.io/api/v1/image/assets/TEMP/6c358b4c8c2dc202326c5dae2165084d268b5899?width=336"
-                        alt="Wildfires growing threat"
-                        class="news-thumb"
-                    >
-                </article>
-
-                <article class="news-card">
-                    <div class="news-card-body">
-                        <p class="news-headline">Global temperatures continue to rise</p>
-                    </div>
-                    <img
-                        src="https://api.builder.io/api/v1/image/assets/TEMP/0475d025b56bc930ba09fa7f8b0523727aa40fe1?width=452"
-                        alt="Global temperature rise"
-                        class="news-thumb news-thumb--wide"
-                    >
-                </article>
+            <div id="news-sections"></div>
 
             </div>
         </main>
 
     </div>
+    <script>
+        const sectionTitles = {
+            climate: "🌍 Climate Change",
+            disasters: "🌪 Natural Disasters",
+            sustainability: "🌱 Sustainability",
+            renewable: "⚡ Renewable Energy"
+        };
+
+        async function loadNews() {
+
+            const container = document.getElementById("news-sections");
+
+            container.innerHTML = "<p>Loading latest news...</p>";
+
+            try {
+
+                const response = await fetch("http://localhost:3000/news");
+
+                // ❗ check HTTP errors first
+                if (!response.ok) {
+                    throw new Error("Server error: " + response.status);
+                }
+
+                const data = await response.json();
+
+                container.innerHTML = "";
+
+                for (const category in data) {
+
+                    container.innerHTML += `
+                        <section class="news-category">
+                            <h2>${sectionTitles[category] || category}</h2>
+                            <div class="news-grid" id="grid-${category}"></div>
+                        </section>
+                    `;
+
+                    const grid = document.getElementById(`grid-${category}`);
+
+                    data[category].forEach(article => {
+
+                        const title = article.title || "No title";
+                        const image = article.urlToImage || "logo.png";
+                        const source = article?.source?.name || "Unknown source";
+
+                        grid.innerHTML += `
+                            <article class="news-card">
+
+                                <img src="${image}" class="news-thumb">
+
+                                <div class="news-card-body">
+
+                                    <p class="news-headline">${title}</p>
+
+                                    <small>${source}</small>
+
+                                    <br><br>
+
+                                    <a href="${article.url}" target="_blank">
+                                        Read More →
+                                    </a>
+
+                                </div>
+
+                            </article>
+                        `;
+                    });
+                }
+
+            } catch (err) {
+                console.error("News load error:", err);
+                container.innerHTML = "<p>Unable to load news. Check server connection.</p>";
+            }
+        }
+
+        loadNews();
+    </script>
 </body>
 </html>

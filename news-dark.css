@@ -63,7 +63,7 @@
     font-family: 'Iskoola Pota', Georgia, 'Times New Roman', serif;
     font-size: clamp(2.5rem, 6.5vw, 6rem);
     font-weight: 400;
-    color: #000;
+    color: #000000;
     line-height: 1.1;
     margin: 0 0 8px;
 }
@@ -72,7 +72,7 @@
     font-family: 'Iskoola Pota', Georgia, 'Times New Roman', serif;
     font-size: clamp(1.1rem, 2.5vw, 2.25rem);
     font-weight: 400;
-    color: #333;
+    color: #000000;
     margin: 0;
 }
 
@@ -114,7 +114,7 @@
     font-family: 'Quicksand', sans-serif;
     font-size: clamp(1rem, 2vw, 2.5rem);
     font-weight: 500;
-    color: #000;
+    color: #ffffff;
     line-height: 1.25;
     margin: 0;
     text-align: center;

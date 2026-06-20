@@ -189,6 +189,103 @@ app.post("/reset-password", async (req, res) => {
         }
     );
 });
+
+app.post("/report-disaster", async (req, res) => {
+
+    const { type, location, datetime, description } = req.body;
+
+    try {
+        console.log("📢 New Disaster Report:");
+        console.log({ type, location, datetime, description });
+
+        // OPTIONAL: save to DB (if you create table later)
+        /*
+        db.query(
+            "INSERT INTO reports(type, location, datetime, description) VALUES (?, ?, ?, ?)",
+            [type, location, datetime, description]
+        );
+        */
+
+        res.json({
+            success: true,
+            message: "Report submitted successfully!"
+        });
+
+    } catch (err) {
+        console.log(err);
+
+        res.json({
+            success: false,
+            message: "Failed to submit report"
+        });
+    }
+});
+
+app.get("/news", async (req, res) => {
+
+    try {
+
+        const categories = {
+            climate: `"climate change" AND (global warming OR carbon OR emissions OR temperature)`,
+            
+            disasters: `(earthquake OR flood OR cyclone OR wildfire OR tsunami) AND (damage OR disaster OR emergency)`,
+            
+            sustainability: `(sustainability OR recycling OR conservation OR "green energy") AND (environment OR planet)`,
+            
+            renewable: `("renewable energy" OR solar OR wind power OR hydro) AND (electricity OR power)`
+        };
+
+        const results = {};
+
+        function isRelevant(article, keywords) {
+
+            const text = (
+                article.title +
+                " " +
+                (article.description || "")
+            ).toLowerCase();
+
+            return keywords.some(k => text.includes(k));
+        }
+
+        for (const key in categories) {
+
+            const query = encodeURIComponent(categories[key]);
+
+            const response = await fetch(
+                `https://newsapi.org/v2/everything?q=${query}&language=en&sortBy=publishedAt&pageSize=4&apiKey=${process.env.NEWS_API_KEY}`
+            );
+
+            const data = await response.json();
+
+            const keywordsMap = {
+                climate: ["climate", "global warming", "carbon", "emissions"],
+                disasters: ["earthquake", "flood", "cyclone", "wildfire", "tsunami"],
+                sustainability: ["sustainability", "recycling", "green", "conservation"],
+                renewable: ["solar", "wind", "renewable", "hydro"]
+            };
+
+            const articles = data.articles || [];
+
+            results[key] = articles.filter(article =>
+                isRelevant(article, keywordsMap[key])
+            );
+
+        }
+
+        res.json(results);
+
+    } catch (err) {
+
+        console.error(err);
+
+        res.status(500).json({
+            message: "Failed to load news."
+        });
+
+    }
+
+});
 app.get("/", (req, res) => {
     res.send("EcoPulse AI Server is Running!");
 });

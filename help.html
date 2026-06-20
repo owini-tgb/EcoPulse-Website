@@ -51,6 +51,14 @@
                     </label>
                 </div>
 
+                <script>
+                    document.getElementById("theme-toggle").addEventListener("change", function () {
+                        if (this.checked) {
+                        window.location.href = "help-dark.html";
+                        }
+                    });
+                </script> 
+
                 <ul class="nav-menu">
                     <li><a href="home.html" class="nav-link">Home</a></li>
                     <li><a href="weather.html" class="nav-link">Weather</a></li>
@@ -58,7 +66,14 @@
                     <li><a href="help.html" class="nav-link nav-active">Help</a></li>
                 </ul>
 
-                <a href="#" class="login-link">Log out</a>
+                <a href="#" id="logout">Logout</a>
+
+                <script>
+                    document.getElementById("logout").addEventListener("click", () => {
+                        localStorage.removeItem("user");
+                        window.location.href = "login.html";
+                });
+                </script>
             </nav>
         </header>
 
