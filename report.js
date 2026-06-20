@@ -1,32 +1,44 @@
 const form = document.getElementById("reportForm");
-const msg = document.getElementById("msg");
+const popup = document.getElementById("popup");
 
-form.addEventListener("submit", async (e) => {
+form.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const formData = new FormData(form);
-
     const data = {
-        type: formData.get("type"),
-        location: formData.get("location"),
-        datetime: formData.get("datetime"),
-        description: formData.get("description")
+        fullname: document.getElementById("fullname").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        location: document.getElementById("location").value,
+        type: document.getElementById("type").value,
+        severity: document.getElementById("severity").value,
+        people: document.getElementById("people").value,
+        description: document.getElementById("description").value
     };
 
-    const res = await fetch("/report-disaster", {
+    console.log(data);
+
+    popup.classList.add("show");
+
+    form.reset();
+
+    // Example backend integration:
+    /*
+    fetch("/report", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify(data)
-    });
-
-    const result = await res.json();
-
-    msg.innerText = result.message;
-    msg.style.color = result.success ? "green" : "red";
-
-    if (result.success) {
+    })
+    .then(res => res.json())
+    .then(result => {
+        popup.classList.add("show");
         form.reset();
-    }
+    })
+    .catch(err => console.error(err));
+    */
 });
+
+function closePopup() {
+    popup.classList.remove("show");
+}

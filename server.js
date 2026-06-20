@@ -190,7 +190,7 @@ app.post("/reset-password", async (req, res) => {
     );
 });
 
-app.post("/report-disaster", async (req, res) => {
+/*app.post("/report-disaster", async (req, res) => {
 
     const { type, location, datetime, description } = req.body;
 
@@ -204,7 +204,7 @@ app.post("/report-disaster", async (req, res) => {
             "INSERT INTO reports(type, location, datetime, description) VALUES (?, ?, ?, ?)",
             [type, location, datetime, description]
         );
-        */
+        
 
         res.json({
             success: true,
@@ -219,7 +219,7 @@ app.post("/report-disaster", async (req, res) => {
             message: "Failed to submit report"
         });
     }
-});
+});*/
 
 app.get("/news", async (req, res) => {
 
@@ -257,6 +257,7 @@ app.get("/news", async (req, res) => {
             );
 
             const data = await response.json();
+            
 
             const keywordsMap = {
                 climate: ["climate", "global warming", "carbon", "emissions"],

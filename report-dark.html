@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoPulse | Report Disaster</title>
+
+<link rel="stylesheet" href="report-dark.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header class="site-header">
+            <nav class="main-nav">
+                <div class="brand">
+                    <svg class="brand-globe" xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+                        <circle cx="23" cy="23" r="19" fill="none" stroke="#0a7aad" stroke-width="2"/>
+                        <ellipse cx="23" cy="23" rx="10" ry="19" fill="none" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="4" y1="23" x2="42" y2="23" stroke="#0a7aad" stroke-width="1.5"/>
+                        <line x1="5" y1="16" x2="41" y2="16" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <line x1="5" y1="30" x2="41" y2="30" stroke="#0a7aad" stroke-width="1" opacity="0.45"/>
+                        <path d="M32 5 Q43 9 40 22 Q35 10 32 5Z" fill="#4caf50"/>
+                        <path d="M32 5 Q36 13 40 22" fill="none" stroke="#2e7d32" stroke-width="1"/>
+                    </svg>
+                    <div class="brand-text">
+                        <span class="brand-name"><span class="eco-part">eco</span>pulse</span>
+                        <span class="brand-tagline">ACT TODAY, SUSTAIN TOMORROW</span>
+                    </div>
+                </div>
+
+                <div class="theme-toggle-wrap">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-toggle-track" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="toggle-knob"></span>
+                    </label>
+                </div>
+
+                
+
+                <script>
+                    const toggle = document.getElementById("theme-toggle");
+
+                    toggle.addEventListener("change", function () {
+                        window.location.href = this.checked ? "report.html" : "report-dark.html";
+                });
+                </script>
+
+                <ul class="nav-menu">
+                    <li><a href="home-dark.html" class="nav-link">Home</a></li>
+                    <li><a href="weather-dark.html" class="nav-link ">Weather</a></li>
+                    <li><a href="news-dark.html" class="nav-link">News</a></li>
+                    <li><a href="help-dark.html" class="nav-link">Help</a></li>
+                    <li><a href="report-dark.html" class="nav-link nav-active">Report a Disaster</a></li>
+                </ul>
+
+                <a href="#" id="logout">Logout</a>
+
+                <script>
+                    document.getElementById("logout").addEventListener("click", () => {
+                        localStorage.removeItem("user");
+                        window.location.href = "login.html";
+                });
+                </script>
+            </nav>
+        </header>
+
+
+<div class="overlay"></div>
+
+<div class="report-container">
+
+<div class="title">
+
+<div class="icon">
+<i class="fa-solid fa-circle-exclamation"></i>
+</div>
+
+<div>
+<h1>Report a Disaster</h1>
+<p>Help us respond quickly to emergencies.</p>
+</div>
+
+</div>
+
+<form id="reportForm">
+
+<h3>YOUR INFORMATION</h3>
+
+<input
+type="text"
+id="fullname"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+<input
+type="tel"
+id="phone"
+placeholder="Phone Number"
+required>
+
+
+<h3>DISASTER DETAILS</h3>
+
+<div class="input-icon">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<input
+type="text"
+id="location"
+placeholder="Location / Address"
+required>
+
+</div>
+
+
+<select id="type" required>
+
+<option value="">Disaster Type</option>
+
+<option>Flood</option>
+
+<option>Landslide</option>
+
+<option>Cyclone</option>
+
+<option>Fire</option>
+
+<option>Earthquake</option>
+
+<option>Tsunami</option>
+
+<option>Drought</option>
+
+<option>Storm</option>
+
+<option>Other</option>
+
+</select>
+
+
+<select id="severity" required>
+
+<option value="">Severity Level</option>
+
+<option>Low</option>
+
+<option>Medium</option>
+
+<option>High</option>
+
+<option>Critical</option>
+
+</select>
+
+
+<input
+type="number"
+id="people"
+placeholder="Estimated Number of People Affected"
+required>
+
+
+<h3>DESCRIPTION</h3>
+
+<textarea
+id="description"
+rows="6"
+placeholder="Provide detailed information about the disaster..."
+required></textarea>
+
+
+<button type="submit">
+
+Submit Report
+
+</button>
+
+</form>
+
+<div class="emergency">
+
+<h4>FOR IMMEDIATE EMERGENCIES</h4>
+
+<p>
+
+<i class="fa-solid fa-phone"></i>
+
+Call 119 or your local emergency number
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-envelope"></i>
+
+support@ecopulse.lk
+
+</p>
+
+</div>
+
+</div>
+
+<div class="success-popup" id="popup">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<h2>Report Submitted</h2>
+
+<p>
+Thank you for helping EcoPulse keep communities safe.
+</p>
+
+<button onclick="closePopup()">Close</button>
+
+</div>
+
+<script src="report.js"></script>
+
+</body>
+</html>

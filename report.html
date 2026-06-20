@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoPulse - Report a Disaster</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="report.css">
-</head>
-<body>
-    <div class="page-bg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoPulse | Report Disaster</title>
 
-        <header class="site-header">
+<link rel="stylesheet" href="report.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header class="site-header">
             <nav class="main-nav">
                 <div class="brand">
                     <svg class="brand-globe" xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
@@ -54,13 +55,13 @@
                     const toggle = document.getElementById("theme-toggle");
 
                     toggle.addEventListener("change", function () {
-                        window.location.href = this.checked ? "weather-dark.html" : "weather.html";
+                        window.location.href = this.checked ? "report-dark.html" : "report.html";
                 });
                 </script>
 
                 <ul class="nav-menu">
                     <li><a href="home.html" class="nav-link">Home</a></li>
-                    <li><a href="weather.html" class="nav-link">Weather</a></li>
+                    <li><a href="weather.html" class="nav-link ">Weather</a></li>
                     <li><a href="news.html" class="nav-link">News</a></li>
                     <li><a href="help.html" class="nav-link">Help</a></li>
                     <li><a href="report.html" class="nav-link nav-active">Report a Disaster</a></li>
@@ -76,75 +77,164 @@
                 </script>
             </nav>
         </header>
-<section class="hero">
 
-    <div class="left">
-        <span class="badge">💚 Make a Difference</span>
 
-        <h1>Report a Disaster</h1>
+<div class="overlay"></div>
 
-        <p class="subtext">
-            Your report helps protect communities, wildlife, and our planet.
-            Share what you're seeing and help us respond faster.
-        </p>
+<div class="report-container">
 
-        <div class="info-box">
-            <h3>📍 Provide Accurate Location</h3>
-            <p>The more accurate the location, the faster help can reach.</p>
-        </div>
+<div class="title">
 
-        <div class="info-box">
-            <h3>📷 Add Photos or Videos</h3>
-            <p>Visuals help us understand the situation better.</p>
-        </div>
+<div class="icon">
+<i class="fa-solid fa-circle-exclamation"></i>
+</div>
 
-        <div class="info-box">
-            <h3>🛡️ Every Report Matters</h3>
-            <p>Your voice can protect nature and inspire action.</p>
-        </div>
-    </div>
+<div>
+<h1>Report a Disaster</h1>
+<p>Help us respond quickly to emergencies.</p>
+</div>
 
-    <div class="right">
+</div>
 
-        <form id="reportForm" class="form-card">
+<form id="reportForm">
 
-            <div class="form-header">
-                <div class="icon">⚠️</div>
-                <div>
-                    <h2>Report Details</h2>
-                    <p>Please provide as much detail as possible.</p>
-                </div>
-            </div>
+<h3>YOUR INFORMATION</h3>
 
-            <label>Type of Disaster</label>
-            <select name="type" required>
-                <option value="">Select disaster type</option>
-                <option>Flood</option>
-                <option>Earthquake</option>
-                <option>Cyclone</option>
-                <option>Wildfire</option>
-                <option>Landslide</option>
-                <option>Other</option>
-            </select>
+<input
+type="text"
+id="fullname"
+placeholder="Full Name"
+required>
 
-            <div class="row">
-                <input type="text" name="location" placeholder="Location" required>
-                <input type="datetime-local" name="datetime" required>
-            </div>
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
 
-            <textarea name="description" placeholder="Describe what you saw..." required></textarea>
+<input
+type="tel"
+id="phone"
+placeholder="Phone Number"
+required>
 
-            <input type="file" name="media" multiple>
 
-            <button type="submit">Submit Report </button>
+<h3>DISASTER DETAILS</h3>
 
-            <p class="note">🔒 Your report is secure and used for impact only.</p>
+<div class="input-icon">
 
-            <p id="msg"></p>
-        </form>
+<i class="fa-solid fa-location-dot"></i>
 
-    </div>
+<input
+type="text"
+id="location"
+placeholder="Location / Address"
+required>
 
+</div>
+
+
+<select id="type" required>
+
+<option value="">Disaster Type</option>
+
+<option>Flood</option>
+
+<option>Landslide</option>
+
+<option>Cyclone</option>
+
+<option>Fire</option>
+
+<option>Earthquake</option>
+
+<option>Tsunami</option>
+
+<option>Drought</option>
+
+<option>Storm</option>
+
+<option>Other</option>
+
+</select>
+
+
+<select id="severity" required>
+
+<option value="">Severity Level</option>
+
+<option>Low</option>
+
+<option>Medium</option>
+
+<option>High</option>
+
+<option>Critical</option>
+
+</select>
+
+
+<input
+type="number"
+id="people"
+placeholder="Estimated Number of People Affected"
+required>
+
+
+<h3>DESCRIPTION</h3>
+
+<textarea
+id="description"
+rows="6"
+placeholder="Provide detailed information about the disaster..."
+required></textarea>
+
+
+<button type="submit">
+
+Submit Report
+
+</button>
+
+</form>
+
+<div class="emergency">
+
+<h4>FOR IMMEDIATE EMERGENCIES</h4>
+
+<p>
+
+<i class="fa-solid fa-phone"></i>
+
+Call 119 or your local emergency number
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-envelope"></i>
+
+support@ecopulse.lk
+
+</p>
+
+</div>
+
+</div>
+
+<div class="success-popup" id="popup">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<h2>Report Submitted</h2>
+
+<p>
+Thank you for helping EcoPulse keep communities safe.
+</p>
+
+<button onclick="closePopup()">Close</button>
+
+</div>
 
 <script src="report.js"></script>
 
