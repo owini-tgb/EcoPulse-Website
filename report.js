@@ -21,8 +21,7 @@ form.addEventListener("submit", function (e) {
 
     form.reset();
 
-    // Example backend integration:
-    /*
+
     fetch("/report", {
         method: "POST",
         headers: {
@@ -32,11 +31,11 @@ form.addEventListener("submit", function (e) {
     })
     .then(res => res.json())
     .then(result => {
+        console.log(result);
         popup.classList.add("show");
         form.reset();
     })
     .catch(err => console.error(err));
-    */
 });
 
 function closePopup() {

@@ -2,15 +2,38 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-const path = require("path");
 const mysql = require("mysql2");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const app = express();
+const path = require("path");
+const { Resend } = require("resend");
+
+const app = express(); 
 
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"));
 app.use(express.static(__dirname));
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+const db = mysql.createConnection({
+    host: "localhost",
+    user: "root",
+    password: "mysqlowini",
+    database: "ecopulse"
+});
+
+db.connect((err) => {
+    if (err) {
+        console.error("Database connection failed:", err);
+    } else {
+        console.log("Connected to MySQL");
+    }
+});
+
+
 
 
 app.post("/chat", async (req, res) => {
@@ -190,36 +213,6 @@ app.post("/reset-password", async (req, res) => {
     );
 });
 
-/*app.post("/report-disaster", async (req, res) => {
-
-    const { type, location, datetime, description } = req.body;
-
-    try {
-        console.log("📢 New Disaster Report:");
-        console.log({ type, location, datetime, description });
-
-        // OPTIONAL: save to DB (if you create table later)
-        /*
-        db.query(
-            "INSERT INTO reports(type, location, datetime, description) VALUES (?, ?, ?, ?)",
-            [type, location, datetime, description]
-        );
-        
-
-        res.json({
-            success: true,
-            message: "Report submitted successfully!"
-        });
-
-    } catch (err) {
-        console.log(err);
-
-        res.json({
-            success: false,
-            message: "Failed to submit report"
-        });
-    }
-});*/
 
 app.get("/news", async (req, res) => {
 
@@ -329,6 +322,52 @@ app.get("/news", async (req, res) => {
     }
 
 });
+
+app.post("/report", async (req, res) => {
+    const {
+        fullname, email, phone,
+        location, type, severity,
+        people, description
+    } = req.body;
+
+    const sql = `
+        INSERT INTO disaster_reports
+        (fullname, email, phone, location, type, severity, people, description)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `;
+
+    const values = [
+        fullname, email, phone,
+        location, type, severity,
+        people, description
+    ];
+
+    db.query(sql, values, async (err, result) => {
+
+        if (err) {
+            return res.status(500).json({ message: "Database error" });
+        }
+
+        try {
+            await resend.emails.send({
+                from: "EcoPulse <onboarding@resend.dev>",
+                to: ["owinitar@gmail.com"],
+                subject: `🚨 New Disaster Report: ${type}`,
+                html: `<h2>New Disaster Report</h2>
+                       <p><b>Location:</b> ${location}</p>
+                       <p><b>Type:</b> ${type}</p>
+                       <p><b>Severity:</b> ${severity}</p>`
+            });
+        } catch (e) {
+            console.error("Email failed:", e);
+        }
+
+        res.json({
+            message: "Report saved successfully",
+            id: result.insertId
+        });
+    });
+});
 app.get("/", (req, res) => {
     res.send("EcoPulse AI Server is Running!");
 });
@@ -355,19 +394,4 @@ function verifyToken(req, res, next) {
         return res.status(401).json({ message: "Invalid token" });
     }
 }
-
-const db = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "mysqlowini",
-    database: "ecopulse"
-});
-
-db.connect((err) => {
-    if (err) {
-        console.error("Database connection failed:", err);
-    } else {
-        console.log("Connected to MySQL");
-    }
-});
 
