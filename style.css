@@ -572,3 +572,7 @@ body {
         padding: 18px 14px;
     }
 }
+
+a {
+  text-decoration: none;
+}

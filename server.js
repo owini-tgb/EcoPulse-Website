@@ -356,6 +356,8 @@ app.post("/report", async (req, res) => {
                 html: `<h2>New Disaster Report</h2>
                        <p><b>Location:</b> ${location}</p>
                        <p><b>Type:</b> ${type}</p>
+                       <p><b>People Affected:</b> ${people}</p>
+                       <p><b>Description:</b> ${description}</p>
                        <p><b>Severity:</b> ${severity}</p>`
             });
         } catch (e) {
