@@ -226,24 +226,24 @@ app.get("/news", async (req, res) => {
     try {
 
         const categories = {
-            climate: `"climate change" AND (global warming OR carbon OR emissions OR temperature)`,
-            
-            disasters: `(earthquake OR flood OR cyclone OR wildfire OR tsunami) AND (damage OR disaster OR emergency)`,
-            
-            sustainability: `(sustainability OR recycling OR conservation OR "green energy") AND (environment OR planet)`,
-            
-            renewable: `("renewable energy" OR solar OR wind power OR hydro) AND (electricity OR power)`
+            climate: '"climate change" OR climate',
+            disasters: 'earthquake OR flood OR cyclone OR wildfire OR tsunami',
+            sustainability: 'sustainability OR recycling OR conservation',
+            renewable: '"renewable energy" OR solar OR wind OR hydropower'
         };
 
         const results = {};
 
         function isRelevant(article, keywords) {
 
-            const text = (
-                article.title +
-                " " +
-                (article.description || "")
-            ).toLowerCase();
+            const text = [
+                article.title,
+                article.description,
+                article.content
+            ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
 
             return keywords.some(k => text.includes(k));
         }
@@ -253,11 +253,11 @@ app.get("/news", async (req, res) => {
             const query = encodeURIComponent(categories[key]);
 
             const response = await fetch(
-                `https://newsapi.org/v2/everything?q=${query}&language=en&sortBy=publishedAt&pageSize=4&apiKey=${process.env.NEWS_API_KEY}`
+                `https://newsapi.org/v2/everything?q=${query}&language=en&sortBy=publishedAt&pageSize=15&apiKey=${process.env.NEWS_API_KEY}`
             );
 
             const data = await response.json();
-            
+            console.log(data);
 
             const keywordsMap = {
                 climate: ["climate", "global warming", "carbon", "emissions"],
@@ -268,13 +268,55 @@ app.get("/news", async (req, res) => {
 
             const articles = data.articles || [];
 
-            results[key] = articles.filter(article =>
-                isRelevant(article, keywordsMap[key])
-            );
+            const blockedWords = [
+                "prime day",
+                "iphone",
+                "apple",
+                "camera",
+                "laptop",
+                "gaming",
+                "football",
+                "soccer",
+                "celebrity",
+                "movie",
+                "netflix",
+                "fashion",
+                "stocks",
+                "bitcoin",
+                "crypto"
+            ];
 
-        }
+            results[key] = articles
+                .filter(article => {
 
+                    const text = [
+                        article.title,
+                        article.description,
+                        article.content
+                    ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .toLowerCase();
+
+                    const relevant = keywordsMap[key].some(word =>
+                        text.includes(word)
+                    );
+
+                    const junk = blockedWords.some(word =>
+                        text.includes(word)
+                    );
+
+                    // Skip articles without an image
+                    if (!article.urlToImage) return false;
+
+                    return relevant && !junk;
+
+                })
+            
+                .slice(0, 4);
+            }
         res.json(results);
+
 
     } catch (err) {
 
