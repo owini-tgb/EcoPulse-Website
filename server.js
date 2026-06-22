@@ -229,14 +229,7 @@ app.get("/news", async (req, res) => {
 
         function isRelevant(article, keywords) {
 
-            const text = [
-                article.title,
-                article.description,
-                article.content
-            ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase();
+            const text = `${article.title || ""} ${article.description || ""}`.toLowerCase();
 
             return keywords.some(k => text.includes(k));
         }
@@ -282,30 +275,20 @@ app.get("/news", async (req, res) => {
             results[key] = articles
                 .filter(article => {
 
-                    const text = [
-                        article.title,
-                        article.description,
-                        article.content
-                    ]
-                    .filter(Boolean)
-                    .join(" ")
-                    .toLowerCase();
+                    const text = `${article.title || ""} ${article.description || ""}`.toLowerCase();
 
                     const relevant = keywordsMap[key].some(word =>
                         text.includes(word)
                     );
 
-                    const junk = blockedWords.some(word =>
+                    const junkScore = blockedWords.filter(word =>
                         text.includes(word)
-                    );
+                    ).length;
 
-                    // Skip articles without an image
                     if (!article.urlToImage) return false;
 
-                    return relevant && !junk;
-
+                    return relevant && junkScore < 2;
                 })
-            
                 .slice(0, 4);
             }
         res.json(results);
