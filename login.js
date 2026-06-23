@@ -5,11 +5,11 @@ const loginBtn = document.querySelector(".login-btn");
 const emailError = document.getElementById("emailError");
 const passwordError = document.getElementById("passwordError");
 
-// Disable button initially
+
 loginBtn.disabled = true;
 loginBtn.style.opacity = "0.5";
 
-// Enable button only if both fields have value
+
 function checkInputs() {
     if (emailInput.value.trim() && passwordInput.value.trim()) {
         loginBtn.disabled = false;
@@ -26,7 +26,7 @@ passwordInput.addEventListener("input", checkInputs);
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    // clear errors
+    
     emailError.innerText = "";
     passwordError.innerText = "";
 
@@ -48,7 +48,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
         window.location.href = "home.html";
     } else {
 
-        // show error under inputs
+        
         if (data.message.toLowerCase().includes("email")) {
             emailError.innerText = data.message;
         } else {

@@ -138,7 +138,7 @@
 
         sendBtn.addEventListener("click", sendMessage);
 
-        // optional: press Enter to send
+        
         userInput.addEventListener("keypress", (e) => {
             if (e.key === "Enter") {
                 sendMessage();
@@ -149,9 +149,7 @@
             const message = userInput.value.trim();
             if (!message) return;
 
-            // -----------------------
-            // USER MESSAGE BUBBLE
-            // -----------------------
+
             const userDiv = document.createElement("div");
             userDiv.className = "message user-message";
             userDiv.textContent = message;
@@ -159,12 +157,9 @@
 
             userInput.value = "";
 
-            // Auto scroll
             chatMessages.scrollTop = chatMessages.scrollHeight;
 
-            // -----------------------
-            // BOT LOADING BUBBLE (optional but nice)
-            // -----------------------
+
             const loadingDiv = document.createElement("div");
             loadingDiv.className = "message bot-message";
             loadingDiv.textContent = "Typing...";
@@ -183,12 +178,10 @@
 
                 const data = await response.json();
 
-                // remove loading message
+
                 loadingDiv.remove();
 
-                // -----------------------
-                // BOT MESSAGE BUBBLE
-                // -----------------------
+
                 const botDiv = document.createElement("div");
                 botDiv.className = "message bot-message";
                 botDiv.textContent = data.reply;

@@ -6,7 +6,7 @@ const registerBtn = document.getElementById("registerBtn");
 registerBtn.disabled = true;
 registerBtn.style.opacity = "0.5";
 
-// Enable button only if all fields filled + passwords match
+
 function checkInputs() {
 
     const email = emailInput.value.trim();

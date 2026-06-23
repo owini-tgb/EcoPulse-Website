@@ -307,6 +307,8 @@ app.get("/news", async (req, res) => {
 });
 
 app.post("/report", async (req, res) => {
+    console.log("🚨 REPORT ROUTE HIT");
+
     const {
         fullname, email, phone,
         location, type, severity,
@@ -332,19 +334,34 @@ app.post("/report", async (req, res) => {
         }
 
         try {
-            await resend.emails.send({
+            const response = await resend.emails.send({
                 from: "EcoPulse <onboarding@resend.dev>",
                 to: ["owinitar@gmail.com"],
                 subject: `🚨 New Disaster Report: ${type}`,
-                html: `<h2>New Disaster Report</h2>
-                       <p><b>Location:</b> ${location}</p>
-                       <p><b>Type:</b> ${type}</p>
-                       <p><b>People Affected:</b> ${people}</p>
-                       <p><b>Description:</b> ${description}</p>
-                       <p><b>Severity:</b> ${severity}</p>`
+                html: `
+                    <h2>🚨 New Disaster Report</h2>
+
+                    <h3>👤 Reporter Info</h3>
+                    <p><b>Name:</b> ${fullname}</p>
+                    <p><b>Email:</b> ${email}</p>
+                    <p><b>Phone:</b> ${phone}</p>
+
+                    <h3>📍 Disaster Details</h3>
+                    <p><b>Location:</b> ${location}</p>
+                    <p><b>Type:</b> ${type}</p>
+                    <p><b>Severity:</b> ${severity}</p>
+                    <p><b>People Affected:</b> ${people}</p>
+
+                    <h3>📝 Description</h3>
+                    <p>${description}</p>
+                `
             });
+
+            console.log("Resend response:", response);
+
         } catch (e) {
-            console.error("Email failed:", e);
+            console.error("Email failed:");
+            console.error(e);
         }
 
         res.json({

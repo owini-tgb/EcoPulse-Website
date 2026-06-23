@@ -31,7 +31,7 @@ body {
     position: relative;
 }
 
-/* Subtle cloud texture overlay */
+
 .page-bg::before {
     content: '';
     position: fixed;
@@ -44,7 +44,7 @@ body {
     z-index: 0;
 }
 
-/* ─── Header & Nav ─────────────────────────────── */
+
 
 .site-header {
     position: sticky;
@@ -64,7 +64,7 @@ body {
     z-index: 1;
 }
 
-/* Brand */
+
 .brand {
     display: flex;
     align-items: center;
@@ -103,7 +103,7 @@ body {
     margin-top: 2px;
 }
 
-/* Theme toggle */
+
 .theme-toggle-wrap {
     flex-shrink: 0;
 }
@@ -144,7 +144,7 @@ body {
     transform: translateX(-22px);
 }
 
-/* Nav menu */
+
 .nav-menu {
     display: flex;
     list-style: none;
@@ -180,7 +180,7 @@ body {
     font-weight: 600;
 }
 
-/* Login */
+
 .login-link {
     text-decoration: none;
     font-size: 0.88rem;
@@ -190,7 +190,7 @@ body {
     flex-shrink: 0;
 }
 
-/* ─── Main Content ─────────────────────────────── */
+
 
 .main-content {
     padding: 14px var(--page-gutter) 28px;
@@ -200,7 +200,7 @@ body {
     z-index: 1;
 }
 
-/* District selector bar */
+
 .district-bar {
     display: flex;
     justify-content: flex-end;
@@ -239,7 +239,7 @@ body {
     pointer-events: none;
 }
 
-/* ─── Hero Section ─────────────────────────────── */
+
 
 .city-hero {
     position: relative;
@@ -322,7 +322,7 @@ body {
     letter-spacing: 0.2px;
 }
 
-/* ─── Weather Details Row ──────────────────────── */
+
 
 .weather-details {
     display: grid;
@@ -331,7 +331,7 @@ body {
     align-items: stretch;
 }
 
-/* 2×2 metric cards grid */
+
 .metric-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -392,7 +392,7 @@ body {
     font-weight: 400;
 }
 
-/* Individual card tints */
+
 .humidity-card {
     background: linear-gradient(140deg, rgba(80, 145, 215, 0.42) 0%, rgba(140, 190, 235, 0.32) 100%);
 }
@@ -409,7 +409,7 @@ body {
     background: linear-gradient(140deg, rgba(100, 150, 215, 0.42) 0%, rgba(140, 185, 230, 0.32) 100%);
 }
 
-/* ─── Weekly Forecast Panel ────────────────────── */
+
 
 .forecast-panel {
     background: var(--card-bg);
@@ -462,7 +462,7 @@ body {
     vertical-align: super;
 }
 
-/* ─── Responsive ───────────────────────────────── */
+
 
 @media (max-width: 960px) {
     .weather-details {

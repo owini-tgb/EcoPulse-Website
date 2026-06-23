@@ -313,7 +313,7 @@ font-size:28px;
 
 }
 
-/* ─── Header & Nav ─────────────────────────────── */
+
 
 .site-header {
     position: sticky;
@@ -333,7 +333,7 @@ font-size:28px;
     z-index: 1;
 }
 
-/* Brand */
+
 .brand {
     display: flex;
     align-items: center;
@@ -372,7 +372,7 @@ font-size:28px;
     margin-top: 2px;
 }
 
-/* Theme toggle */
+
 .theme-toggle-wrap {
     flex-shrink: 0;
 }
@@ -413,7 +413,7 @@ font-size:28px;
     transform: translateX(-22px);
 }
 
-/* Nav menu */
+
 .nav-menu {
     display: flex;
     list-style: none;
@@ -450,7 +450,7 @@ font-size:28px;
     font-weight: 600;
 }
 
-/* Login */
+
 .login-link {
     text-decoration: none;
     font-size: 0.88rem;
@@ -492,7 +492,7 @@ body {
 
 
 
-/* Subtle cloud texture overlay */
+
 .page-bg::before {
     content: '';
     position: fixed;

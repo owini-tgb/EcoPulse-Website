@@ -22,7 +22,7 @@ form.addEventListener("submit", function (e) {
     form.reset();
 
 
-    fetch("/report", {
+    fetch("http://localhost:3000/report", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

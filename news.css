@@ -1,4 +1,4 @@
-/* ─── News Page ────────────────────────────────── */
+
 
 .news-page {
     min-height: 100vh;
@@ -8,7 +8,7 @@
     overflow-x: hidden;
 }
 
-/* ─── Nav overrides ────────────────────────────── */
+
 
 .news-nav {
     background: transparent;
@@ -45,7 +45,7 @@
     border-radius: 100px;
 }
 
-/* ─── Hero ─────────────────────────────────────── */
+
 
 .news-main {
     flex: 1;
@@ -76,7 +76,7 @@
     margin: 0;
 }
 
-/* ─── 2×2 News Grid ────────────────────────────── */
+
 
 .news-grid {
     display: grid;
@@ -88,7 +88,7 @@
     flex: 1;
 }
 
-/* ─── Glass News Card ──────────────────────────── */
+
 
 .news-card {
     display: flex;
@@ -136,7 +136,7 @@
     border-radius: 15px;
 }
 
-/* ─── Responsive ───────────────────────────────── */
+
 
 @media (max-width: 960px) {
     .news-grid {

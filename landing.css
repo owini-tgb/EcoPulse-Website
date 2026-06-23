@@ -1,4 +1,4 @@
-/* RESET */
+
 * {
   margin: 0;
   padding: 0;
@@ -11,7 +11,7 @@ body {
   background: #fff;
 }
 
-/* CONTAINER */
+
 .container {
   max-width: 1100px;
   margin: auto;
@@ -20,7 +20,7 @@ body {
   
 }
 
-/* HEADER */
+
 .header {
   position: sticky;
   top: 0;
@@ -63,7 +63,7 @@ body {
   font-weight: bold;
 }
 
-/* BUTTONS */
+
 .btn-primary {
   background: linear-gradient(to left, #15803d, #073a0e);
   color: white;
@@ -94,7 +94,7 @@ body {
   border: none;
 }
 
-/* HERO */
+
 .hero {
   padding: 80px 0;
 }
@@ -139,19 +139,10 @@ body {
   border-radius: 20px;
   cursor: pointer;
 }
-/* STATS */
-/*.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 20px;
-}
 
-.stats div {
-  text-align: center;
-}*/
 
-/* HERO BOX */
+
+
 .hero-box {
   position: relative;
   margin-left:100px;
@@ -173,7 +164,7 @@ body {
 .top { top: 20px; right: 20px; }
 .bottom { bottom: 20px; left: 20px; }
 
-/* SECTIONS */
+
 .section h2{
   padding: 80px 0;
   
@@ -331,7 +322,7 @@ body {
         0 24px 50px rgba(0,0,0,0.12);
 }
 
-/* GRID */
+
 
 
 
@@ -371,7 +362,7 @@ body {
 
 
 
-/* STEPS */
+
 .steps {
   display: flex;
   justify-content: space-between;
@@ -380,7 +371,7 @@ body {
 
 }
 
-/* FAQ */
+
 details {
   background: white;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -390,7 +381,7 @@ details {
   margin-top: 30px;
 }
 
-/* CTA */
+
 .cta {
   background: #16a34a;
   color: white;
@@ -398,7 +389,7 @@ details {
   padding: 80px 20px;
 }
 
-/* FOOTER */
+
 .footer {
   background: #111;
   color: #aaa;
@@ -406,7 +397,7 @@ details {
   padding: 20px;
 }
 
-/* RESPONSIVE */
+
 @media (max-width: 768px) {
   .hero-grid {
     grid-template-columns: 1fr;
