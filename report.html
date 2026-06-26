@@ -190,7 +190,7 @@ placeholder="Provide detailed information about the disaster..."
 required></textarea>
 
 
-<button type="submit">
+<button type="submit" id="sendBtn">
 
 Submit Report
 
@@ -235,6 +235,37 @@ Thank you for helping EcoPulse keep communities safe.
 <button onclick="closePopup()">Close</button>
 
 </div>
+
+<script type="module">
+  import emailjs from 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm';
+
+  document.getElementById("sendBtn").addEventListener("click", () => {
+    emailjs.send(
+      "service_jp8w7di",
+      "template_f9omrg4",
+      {
+        to_email:"owinitar@gmail.com",
+        name: document.getElementById("fullname").value,
+        email:document.getElementById("email").value,
+        phone_number:document.getElementById("phone").value,
+        disaster:document.getElementById("type").value,
+        location: document.getElementById("location").value,
+        severity: document.getElementById("severity").value,
+        number_of_people_affected:document.getElementById("people").value,
+        description: document.getElementById("description").value
+      },
+      "aJcb8Q3ym58b7sT4m"
+    )
+    .then((result) => {
+      alert("Email sent!");
+      console.log(result);
+    })
+    .catch((error) => {
+      console.log("FULL ERROR:", error);
+      alert(error.text || JSON.stringify(error));
+    });
+  });
+</script>
 
 <script src="report.js"></script>
 

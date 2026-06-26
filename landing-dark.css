@@ -45,30 +45,37 @@ body {
 }
 
 .nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    display: flex;
+    align-items: center;
 }
 
 .logo {
-  display: flex;
-  gap: 8px;
-  align-items: left;
-  font-weight: bold;
-  font-size: 18px;
-  margin-right: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.logo-img {
+    width: 40px;      /* adjust as needed */
+    height: 40px;
+    object-fit: contain;
 }
 
 .nav-links {
-  display: flex;
-  gap: 100px;
+    display: flex;
+    gap: 100px;
+    margin-left: 60px;
+    margin-right: auto;   /* Pushes everything after it to the right */
 }
+
 
 .nav-links a{
     position: relative;
     color: white;
     text-decoration: none;
-
+    
     opacity: 0;
 
     animation: fadeDown .8s forwards;
@@ -168,6 +175,8 @@ body {
   padding: 10px 20px;
   border-radius: 20px;
   cursor: pointer;
+  margin-right: 20px;
+  
 }
 
 .hero-box{
@@ -796,11 +805,11 @@ body.light .step5 {
   background: var(--bg);
 }
 
-body.light.step1:hover,
-body.light.step2:hover,
-body.light.step3:hover,
-body.light.step4:hover,
-body.light.step5:hover {
+body.light .step1:hover,
+body.light .step2:hover,
+body.light .step3:hover,
+body.light .step4:hover,
+body.light .step5:hover {
     transform: translateY(-8px);
     box-shadow:
         0 2px 4px rgba(0, 0, 0, 0),
@@ -827,4 +836,27 @@ body.light .step5:hover {
 
 .subtext{
   color:var(--text)
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 80px;  
+    margin-left: 40px;
+}
+
+.theme-toggle-wrap {
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+}
+
+.btn-head {
+    margin-left: auto;
+    margin-right: 15px;
 }

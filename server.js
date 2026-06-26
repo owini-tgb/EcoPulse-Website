@@ -336,7 +336,7 @@ app.post("/report", async (req, res) => {
         try {
             const response = await resend.emails.send({
                 from: "EcoPulse <onboarding@resend.dev>",
-                to: ["owinitar@gmail.com"],
+                to: ["jagathpag@gmail.com"],
                 subject: `🚨 New Disaster Report: ${type}`,
                 html: `
                     <h2>🚨 New Disaster Report</h2>
