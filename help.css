@@ -1,4 +1,4 @@
-/* ─── Help Page Layout ─────────────────────────── */
+
 
 .help-page {
     min-height: 100vh;
@@ -8,7 +8,7 @@
     flex-direction: column;
 }
 
-/* ─── Nav overrides for Help page ──────────────── */
+
 
 .help-nav {
     background: transparent;
@@ -74,7 +74,6 @@
     color: #000;
 }
 
-/* ─── Main two-column layout ───────────────────── */
 
 .help-main {
     flex: 1;
@@ -84,7 +83,7 @@
     min-height: 0;
 }
 
-/* ─── Left: headline + input ───────────────────── */
+
 
 .help-content-area {
     padding: 60px 60px 60px 13%;
@@ -104,7 +103,7 @@
     margin: 0;
 }
 
-/* ─── Chat input ───────────────────────────────── */
+
 
 .chat-input-wrapper {
     width: 100%;
@@ -173,7 +172,7 @@
     transition: transform 0.2s ease;
 }
 
-/* ─── Right: chatbot image ─────────────────────── */
+
 
 .chatbot-visual {
     display: flex;
@@ -191,7 +190,7 @@
     display: block;
 }
 
-/* ─── Responsive ───────────────────────────────── */
+
 
 @media (max-width: 960px) {
     .help-main {
@@ -286,4 +285,48 @@
     .nav-avatar-pill {
         display: none;
     }
+}
+
+.chat-messages {
+    overflow-y: auto;
+    max-height: 500px; 
+}
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    overflow-y: auto;
+    max-height: 500px;
+}
+
+
+.message {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+
+.user-message {
+    align-self: flex-end;
+    background: #08d6f5;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+
+.bot-message {
+    align-self: flex-start;
+    background: #f1f1f1;
+    color: #222;
+    border-bottom-left-radius: 5px;
+}
+
+a {
+  text-decoration: none;
 }

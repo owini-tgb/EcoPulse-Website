@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse - News</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Quicksand:wght@500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="news-dark.css">
+</head>
+<body>
+    <div class="news-page">
+
+        <header class="site-header">
+            <nav class="main-nav">
+                <div class="brand">
+                    <img class="brand-globe" src="logo.png" width="55" height="46" viewBox="0 0 46 46">
+                    </img>
+                    <div class="brand-text">
+                        <span class="brand-name"><span class="eco-part">eco</span>pulse</span>
+                        <span class="brand-tagline">ACT TODAY, SUSTAIN TOMORROW</span>
+                    </div>
+                </div>
+
+                <div class="theme-toggle-wrap">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-toggle-track" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="toggle-knob"></span>
+                    </label>
+                </div>
+
+                <script>
+                    document.getElementById("theme-toggle").addEventListener("change", function () {
+                        if (this.checked) {
+                        window.location.href = "news.html";
+                        }
+                    });
+                </script>   
+
+                <ul class="nav-menu">
+                    <li><a href="home-dark.html" class="nav-link">Home</a></li>
+                    <li><a href="weather-dark.html" class="nav-link">Weather</a></li>
+                    <li><a href="news-dark.html" class="nav-link nav-active">News</a></li>
+                    <li><a href="help-dark.html" class="nav-link">Help</a></li>
+                    <li><a href="report-dark.html" class="nav-link">Report Issue</a></li>
+                </ul>
+
+                <a href="#" id="logout">Logout</a>
+
+                <script>
+                    document.getElementById("logout").addEventListener("click", () => {
+                        localStorage.removeItem("user");
+                        window.location.href = "login.html";
+                });
+                </script>
+            </nav>
+        </header>
+
+        <main class="news-main">
+            <div class="news-hero">
+                <h1 class="news-page-title">News About Climate</h1>
+                <p class="news-subtitle">Stay Informed. Stay Ahead</p>
+            </div>
+
+            <div id="news-sections"></div>
+
+            
+        </main>
+
+    </div>
+    <script>
+        const sectionTitles = {
+            climate: "🌍 Climate Change",
+            disasters: "🌪 Natural Disasters",
+            sustainability: "🌱 Sustainability",
+            renewable: "⚡ Renewable Energy"
+        };
+
+        async function loadNews() {
+
+            const container = document.getElementById("news-sections");
+
+            container.innerHTML = '<p class="loading-text">Loading latest news...</p>';
+
+            try {
+
+                const response = await fetch("http://localhost:3000/news");
+
+                
+                if (!response.ok) {
+                    throw new Error("Server error: " + response.status);
+                }
+
+                const data = await response.json();
+
+                container.innerHTML = "";
+
+                for (const category in data) {
+
+                    container.innerHTML += `
+                        <section class="news-category">
+                            <h2>${sectionTitles[category] || category}</h2>
+                            <div class="news-grid" id="grid-${category}"></div>
+                        </section>
+                    `;
+
+                    const grid = document.getElementById(`grid-${category}`);
+
+                    data[category].forEach(article => {
+
+                        const title = article.title || "No title";
+                        const image = article.urlToImage || "logo.png";
+                        const source = article?.source?.name || "Unknown source";
+
+                        grid.innerHTML += `
+                            <article class="news-card">
+
+                                <img src="${image}" class="news-thumb">
+
+                                <div class="news-card-body">
+
+                                    <p class="news-headline">${title}</p>
+
+                                    <small>${source}</small>
+
+                                    <br><br>
+
+                                    <a href="${article.url}" target="_blank">
+                                        Read More →
+                                    </a>
+
+                                </div>
+
+                            </article>
+                        `;
+                    });
+                }
+
+            } catch (err) {
+                console.error("News load error:", err);
+                container.innerHTML = "<p>Unable to load news. Check server connection.</p>";
+            }
+        }
+
+        loadNews();
+    </script>
+</body>
+</html>

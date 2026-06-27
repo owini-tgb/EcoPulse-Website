@@ -10,54 +10,86 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="help.css">
 </head>
+
+
 <body>
     <div class="help-page">
 
         <header class="site-header">
-            <nav class="main-nav help-nav">
+            <nav class="main-nav">
                 <div class="brand">
-                    <img
-                        src="https://api.builder.io/api/v1/image/assets/TEMP/3595f843db5e02a1723e4cfcc0335956f8113d7c?width=536"
-                        alt="EcoPulse logo"
-                        class="help-brand-logo"
-                    >
+                    <img class="brand-globe" src="logo.png" width="55" height="46" viewBox="0 0 46 46">
+                    </img>
+                    <div class="brand-text">
+                        <span class="brand-name"><span class="eco-part">eco</span>pulse</span>
+                        <span class="brand-tagline">ACT TODAY, SUSTAIN TOMORROW</span>
+                    </div>
                 </div>
 
-                <div class="nav-avatar-pill">
-                    <svg width="33" height="33" viewBox="0 0 33 33" fill="none" aria-hidden="true">
-                        <circle cx="16.5" cy="16.5" r="16.5" fill="#D9D9D9"/>
-                    </svg>
-                    <img
-                        src="https://api.builder.io/api/v1/image/assets/TEMP/1cde2ec3712f7d3d2fef9a171a793a2c7abd95ee?width=46"
-                        alt="User profile"
-                        class="avatar-icon"
-                    >
+                <div class="theme-toggle-wrap">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-toggle-track" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="toggle-knob"></span>
+                    </label>
                 </div>
 
-                <ul class="nav-menu help-nav-menu">
-                    <li><a href="index.html" class="nav-link">Home</a></li>
-                    <li><a href="#" class="nav-link">Weather</a></li>
-                    <li><a href="#" class="nav-link">News</a></li>
-                    <li><a href="help.html" class="nav-link help-nav-active">Help</a></li>
+                <script>
+                    document.getElementById("theme-toggle").addEventListener("change", function () {
+                        if (this.checked) {
+                        window.location.href = "help-dark.html";
+                        }
+                    });
+                </script> 
+
+                <ul class="nav-menu">
+                    <li><a href="home.html" class="nav-link">Home</a></li>
+                    <li><a href="weather.html" class="nav-link">Weather</a></li>
+                    <li><a href="news.html" class="nav-link">News</a></li>
+                    <li><a href="help.html" class="nav-link nav-active">Help</a></li>
+                    <li><a href="report.html" class="nav-link">Report a Disaster</a></li>
                 </ul>
 
-                <a href="#" class="login-link">Log in</a>
+                <a href="#" id="logout">Logout</a>
+
+                <script>
+                    document.getElementById("logout").addEventListener("click", () => {
+                        localStorage.removeItem("user");
+                        window.location.href = "login.html";
+                });
+                </script>
             </nav>
         </header>
 
         <main class="help-main">
             <div class="help-content-area">
-                <h1 class="climate-headline">Tell me your problems about Climate</h1>
+                
+                <div id="chat-messages" class="chat-messages">
+                    <div class="bot-message">
+                        Hello! I'm EcoBot. Ask me anything about climate change.
+                    </div>
+                </div>
+
 
                 <div class="chat-input-wrapper">
                     <div class="chat-input-box">
                         <input
                             type="text"
+                            id="user_input"
                             placeholder="Write here..."
                             class="chat-text-input"
-                            aria-label="Enter your climate question"
                         >
-                        <button class="send-btn" aria-label="Send message">
+                        <button class="send-btn" id="send-btn" aria-label="Send message">
                             <svg class="send-glow" width="53" height="53" viewBox="0 0 53 53" fill="none" aria-hidden="true">
                                 <g filter="url(#glow-filter)">
                                     <circle cx="26.4106" cy="26.4106" r="26.4106" fill="#08D6F5"/>
@@ -90,5 +122,79 @@
         </main>
 
     </div>
+    
+
+    <script>
+        const sendBtn = document.getElementById("send-btn");
+        const userInput = document.getElementById("user_input");
+        const chatMessages = document.getElementById("chat-messages");
+
+        sendBtn.addEventListener("click", sendMessage);
+
+
+        userInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                sendMessage();
+            }
+        });
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+
+            const userDiv = document.createElement("div");
+            userDiv.className = "message user-message";
+            userDiv.textContent = message;
+            chatMessages.appendChild(userDiv);
+
+            userInput.value = "";
+
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+
+            const loadingDiv = document.createElement("div");
+            loadingDiv.className = "message bot-message";
+            loadingDiv.textContent = "Typing...";
+            chatMessages.appendChild(loadingDiv);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const response = await fetch("http://localhost:3000/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+
+
+                loadingDiv.remove();
+
+
+                const botDiv = document.createElement("div");
+                botDiv.className = "message bot-message";
+                botDiv.textContent = data.reply;
+                chatMessages.appendChild(botDiv);
+
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            } catch (error) {
+                loadingDiv.remove();
+
+                const errorDiv = document.createElement("div");
+                errorDiv.className = "message bot-message";
+                errorDiv.textContent = "Sorry, I couldn't connect to EcoPulse AI.";
+                chatMessages.appendChild(errorDiv);
+
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+    </script>
+
 </body>
 </html>

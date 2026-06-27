@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="page-bg">
+
+        <header class="site-header">
+            <nav class="main-nav">
+                <div class="brand">
+                    <img class="brand-globe" src="logo.png" width="55" height="46" viewBox="0 0 46 46">
+                    </img>
+                    <div class="brand-text">
+                        <span class="brand-name"><span class="eco-part">eco</span>pulse</span>
+                        <span class="brand-tagline">ACT TODAY, SUSTAIN TOMORROW</span>
+                    </div>
+                </div>
+
+                <div class="theme-toggle-wrap">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-toggle-track" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <span class="toggle-knob"></span>
+                    </label>
+                </div>
+
+                <script>
+                    document.getElementById("theme-toggle").addEventListener("change", function () {
+                        if (this.checked) {
+                        window.location.href = "home-dark.html";
+                        }
+                    });
+                </script>
+
+
+                <ul class="nav-menu">
+                    <li><a href="home.html" class="nav-link nav-active">Home</a></li>
+                    <li><a href="weather.html" class="nav-link">Weather</a></li>
+                    <li><a href="news.html" class="nav-link">News</a></li>
+                    <li><a href="help.html" class="nav-link">Help</a></li>
+                    <li><a href="report.html" class="nav-link">Report a Disaster</a></li>
+                </ul>
+
+                <a href="#" id="logout">Logout</a>
+
+                <script>
+                    document.getElementById("logout").addEventListener("click", () => {
+                        localStorage.removeItem("user");
+                        window.location.href = "login.html";
+                });
+                </script>
+            </nav>
+        </header>
+
+        <main class="home-main">
+            <section class="brand-hero">
+                <h1 class="hero-title">WELCOME</h1>
+            </section>
+
+            <section class="features-grid">
+                
+                <article class="feature-card weather-card">
+                    <h2 class="card-title">Check Today's Weather</h2>
+                    <p class="card-desc">Get real time weather in your district</p>
+                    <a href="weather.html" class="card-link">Visit Weather</a>
+                </article>
+
+                <article class="feature-card climate-card">
+                    <h2 class="card-title">Check Climate News</h2>
+                    <p class="card-desc">Get day-to-day news about climate</p>
+                    <a href="news.html" class="card-link">Visit News</a>
+                </article>
+
+                <article class="feature-card tips-card">
+                    <h2 class="card-title">Eco Tips</h2>
+                    <p class="card-desc">Get help on weather and climate</p>
+                    <a href="help.html" class="card-link">Visit Tips</a>
+                </article>
+
+                <article class="feature-card report-card">
+                    <h2 class="card-title">Report an Issue</h2>
+                    <p class="card-desc">Help to clean your district clean</p>
+                    <a href="report.html" class="card-link">Report Now</a>
+                </article>
+
+            </section>
+
+            <section class="cta-section">
+                <p class="cta-text">Check today's weather before you step outside.</p>
+            </section>
+        </main>
+    </div>
+    <script>
+        const user = localStorage.getItem("user");
+
+        if (!user) {
+            window.location.href = "login.html";
+        }
+    
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
